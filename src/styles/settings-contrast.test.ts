@@ -17,7 +17,7 @@ function luminance(hex: string) {
   return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
 }
 
-for (const mode of ['light', 'dark']) {
+for (const mode of ['light', 'dark', 'balanced']) {
   const palette = scss.split(`@mixin sra2-${mode}-surface {`)[1]?.split('}')[0] ?? '';
   test.each([
     ['--color-text-primary', 7],
@@ -33,7 +33,7 @@ for (const mode of ['light', 'dark']) {
       : ['background'];
     for (const key of backgrounds) {
       const ratio = (luminance(foreground) + 0.05) / (luminance(readColor(palette, key)) + 0.05);
-      expect(mode === 'dark' ? ratio : 1 / ratio, key).toBeGreaterThanOrEqual(minimum);
+      expect(mode === 'light' ? 1 / ratio : ratio, key).toBeGreaterThanOrEqual(minimum);
     }
   });
 }

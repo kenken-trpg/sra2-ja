@@ -1112,8 +1112,9 @@
         "SETTINGS": {
             "THEME": {
                 "TITLE": "Thème de l'Interface",
-                "DESC": "Choisissez le thème visuel pour l'interface utilisateur du système.",
-                "SRA2": "Shadowrun Anarchy 2",
+                "DESC": "Choisissez un thème pour ce client. Le contraste élevé suit les couleurs de Foundry dans les fenêtres standard. Le mode équilibré reprend la texture sombre et les accents néon.",
+                "SRA2": "Contraste élevé (par défaut)",
+                "BALANCED": "Anarchy (équilibré)",
                 "SR6": "Shadowrun 6",
                 "SR5": "Shadowrun 5"
             }
