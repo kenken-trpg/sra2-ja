@@ -8,11 +8,11 @@ updates:
       time: "09:00"
       timezone: Asia/Tokyo
     open-pull-requests-limit: 10
-    # Hold major updates for now. vite and typescript are left out on purpose:
-    # their open major PRs (#3, #4) stay open until the blockers are fixed
-    # (vite 8 drops the class names Foundry derives sheet ids from; TS 7 is
-    # outside the foundry-vtt-types peer range).
     ignore:
+      - dependency-name: "typescript" # Revisit in #18
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite" # Revisit in #17
+        update-types: ["version-update:semver-major"]
       - dependency-name: "@foundryvtt/foundryvtt-cli"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@league-of-foundry-developers/foundry-vtt-types"
