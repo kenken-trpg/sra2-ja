@@ -1569,3 +1569,72 @@ select {
         transform: scale(1);
     }
 }
+
+// Foundry can supply light-theme text tokens while SRA2 paints a dark window.
+body.sr-theme-sra2 :is(#module-management, #settings-config, .dsn-sidebar-tab) {
+    background: #101028;
+    --color-text-primary: #edfffc;
+    --color-text-emphatic: #ffda72;
+    --color-text-secondary: #c0e4e5;
+    --color-text-subtle: var(--color-text-secondary);
+    --sr-text-color-grey: var(--color-text-secondary);
+    --sr-text-color-light: var(--color-text-primary);
+    --sr-ui-color: #70eeff;
+    --sr-ui-color-active: var(--color-text-emphatic);
+    --sr-ui-border-color: #799dbd;
+    --color-level-error: #ffabab;
+    color: var(--color-text-primary);
+
+    :focus-visible {
+        outline: 2px solid var(--color-text-emphatic);
+        outline-offset: 2px;
+    }
+}
+
+body.sr-theme-sra2 :is(#module-management, #settings-config) {
+    .hint, .package-description, .package-metadata, .package-title .subtitle {
+        font-size: max(14px, 1rem);
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .hint, input::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 1;
+    }
+
+    .package-title .title-group :is(.title, .subtitle) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    search .filter.active, .package-description a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+}
+
+body.sr-theme-sra2 #settings-config aside nav.tabs button .count {
+    color: var(--color-text-secondary);
+}
+
+// Dice So Nice dims several labels and counts even on dark surfaces.
+body.sr-theme-sra2 .dsn-sidebar-tab {
+    :is(.dsn-sidebar-title, .dsn-toolbox-label, .dsn-toolbox-protect-row,
+        .dsn-toolbox-dice-label, .dsn-toolbox-dice-count, .dsn-toolbox-notice,
+        .dsn-toolbox-help-list) {
+        color: var(--color-text-primary);
+        font-size: max(14px, 1rem);
+        opacity: 1;
+    }
+
+    .dsn-toolbox-btn {
+        color: var(--sr-ui-color);
+        font-size: max(14px, 1rem);
+        opacity: 1;
+    }
+
+    .dsn-toolbox-clear-all {
+        color: var(--color-level-error);
+    }
+}
