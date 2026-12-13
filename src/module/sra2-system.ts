@@ -1820,6 +1820,7 @@ export class SRA2System {
       choices: () => {
         return {
           'sra2': game.i18n!.localize('SRA2.SETTINGS.THEME.SRA2'),
+          'balanced': game.i18n!.localize('SRA2.SETTINGS.THEME.BALANCED'),
         };
       },
       default: 'sra2',
@@ -1873,17 +1874,12 @@ export class SRA2System {
       theme = (game.settings as any)!.get(SYSTEM.id, 'uiTheme') as string || 'sra2';
     }
 
-    // List of all possible theme classes
-    const themeClasses = ['sr-theme-sra2', 'sr-theme-sr6', 'sr-theme-sr5'];
+    // Both variants need the shared fonts, variables and component styles.
+    document.body.classList.remove('sr-theme-sr6', 'sr-theme-sr5');
+    document.body.classList.add('sr-theme-sra2');
+    document.body.classList.toggle('sr-balanced', theme === 'balanced');
 
-    // Remove all theme classes
-    document.body.classList.remove(...themeClasses);
-
-    // Add the selected theme class
-    const themeClass = `sr-theme-${theme}`;
-    document.body.classList.add(themeClass);
-
-    console.log(SYSTEM.LOG.HEAD + `Applied theme: ${themeClass}`);
+    console.log(SYSTEM.LOG.HEAD + `Applied theme: ${theme}`);
   }
 
   async onReady(): Promise<void> {

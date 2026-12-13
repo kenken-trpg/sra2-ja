@@ -42,6 +42,23 @@
     color-scheme: light;
 }
 
+// Darken clamps each texture channel to the tested background color.
+@mixin sra2-balanced-surface {
+    background: #101a2a;
+    background-image: var(--sr-window-background);
+    background-blend-mode: darken;
+    background-size: cover;
+    background-position: center;
+    --color-text-primary: #c4f6f1;
+    --color-text-secondary: #b2d6df;
+    --color-text-emphatic: #ffda65;
+    --color-level-error: #ffabab;
+    --sr-ui-color: #49edfc;
+    --sr-ui-border-color: #598aab;
+    --sr-header-bg: #143049;
+    --sr-window-header-border: var(--sr-ui-border-color);
+}
+
 body.sr-theme-sra2 :is(#module-management, #settings-config) {
     .hint, .package-description, .package-metadata, .package-title .subtitle {
         font-size: max(14px, 1rem);
@@ -69,14 +86,15 @@ body.sr-theme-sra2 #settings-config aside nav.tabs button .count {
     color: var(--color-text-secondary);
 }
 
-// Dice So Nice dims several labels and counts even on dark surfaces.
+// Foundry may place module CSS in a later cascade layer. Keep the size
+// and opacity overrides limited to Dice So Nice's built-in text controls.
 body.sr-theme-sra2 .dsn-sidebar-tab {
     :is(.dsn-sidebar-title, .dsn-toolbox-label, .dsn-toolbox-protect-row,
         .dsn-toolbox-dice-label, .dsn-toolbox-dice-count, .dsn-toolbox-notice,
         .dsn-toolbox-help-list) {
         color: var(--color-text-primary);
-        font-size: max(14px, 1rem);
-        opacity: 1;
+        font-size: max(14px, 1rem) !important;
+        opacity: 1 !important;
     }
 
     :is(.dsn-toolbox-protect-row, .dsn-toolbox-toggle) {
@@ -85,8 +103,8 @@ body.sr-theme-sra2 .dsn-sidebar-tab {
 
     .dsn-toolbox-btn {
         color: var(--sr-ui-color);
-        font-size: max(14px, 1rem);
-        opacity: 1;
+        font-size: max(14px, 1rem) !important;
+        opacity: 1 !important;
     }
 
     .dsn-toolbox-clear-all {
@@ -110,9 +128,13 @@ body.sr-theme-sra2 {
         color: var(--sr-text-color-light);
     }
 
-    &.theme-light :is(.application, .window-app):not(.theme-dark, .sra2, .dsn-sidebar-tab, #chat-popout),
-    :is(.application, .window-app).theme-light:not(.sra2, .dsn-sidebar-tab, #chat-popout) {
+    &:not(.sr-balanced).theme-light :is(.application, .window-app):not(.theme-dark, .sra2, .dsn-sidebar-tab, #chat-popout),
+    &:not(.sr-balanced) :is(.application, .window-app).theme-light:not(.sra2, .dsn-sidebar-tab, #chat-popout) {
         @include sra2-light-surface;
+    }
+
+    &.sr-balanced :is(.application, .window-app, #sidebar-content.expanded, .dsn-sidebar-tab) {
+        @include sra2-balanced-surface;
     }
 
     // Previously saved generator summaries include inline opacity.
@@ -154,8 +176,8 @@ body.sr-theme-sra2 {
     }
 
     .dsn-sidebar-tab .dsn-toolbox-footer {
-        opacity: 1;
-        font-size: max(14px, 0.875rem);
+        opacity: 1 !important;
+        font-size: max(14px, 0.875rem) !important;
 
         a {
             color: var(--sr-ui-color);

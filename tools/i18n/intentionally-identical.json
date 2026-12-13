@@ -14,7 +14,6 @@
         "SRA2.ROLL_DIALOG.RANGE_OK": "射程表の記号。ロールダイアログ側。原文の OK をそのまま使う",
         "SRA2.FEATS.WEAPON.RANGE_NONE": "射程表の記号（ハイフン）。訳す対象ではない",
         "SRA2.RESOURCES.YENS": "通貨記号 ¥。訳す対象ではない",
-        "SRA2.SETTINGS.THEME.SRA2": "製品名 Shadowrun Anarchy 2。固有名詞のため英字を維持",
         "SRA2.SETTINGS.THEME.SR6": "製品名 Shadowrun 6。固有名詞のため英字を維持",
         "SRA2.SETTINGS.THEME.SR5": "製品名 Shadowrun 5。固有名詞のため英字を維持"
     }

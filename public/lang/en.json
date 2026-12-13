@@ -1112,8 +1112,9 @@
         "SETTINGS": {
             "THEME": {
                 "TITLE": "UI Theme",
-                "DESC": "Choose the visual theme for the system user interface.",
-                "SRA2": "Shadowrun Anarchy 2",
+                "DESC": "Choose a theme for this client. High contrast follows Foundry colors in standard windows. Balanced uses the original dark texture and neon accents.",
+                "SRA2": "High contrast (default)",
+                "BALANCED": "Anarchy (balanced)",
                 "SR6": "Shadowrun 6",
                 "SR5": "Shadowrun 5"
             }
