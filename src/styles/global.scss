@@ -47,12 +47,12 @@ select {
         font-size: 0.9rem;
 
         .risk-label {
-            color: #7b1fa2;
+            color: #e9c4ff;
             font-weight: bold;
         }
 
         .rr-label {
-            color: #4caf50;
+            color: #9fffc1;
             font-weight: bold;
             background: rgba(76, 175, 80, 0.15);
             padding: 0.125rem 0.5rem;
@@ -85,13 +85,13 @@ select {
 
             &.normal {
                 &.success {
-                    background: #4caf50;
+                    background: #185231;
                     color: #fff;
                     box-shadow: 0 2px 4px rgba(76, 175, 80, 0.4);
                 }
 
                 &.failure {
-                    background: #666;
+                    background: #313144;
                     color: #ccc;
                 }
             }
@@ -116,7 +116,7 @@ select {
                         top: -8px;
                         right: -8px;
                         background: #fff;
-                        color: #7b1fa2;
+                        color: var(--sr-text-color-dark);
                         font-size: 0.6rem;
                         padding: 1px 3px;
                         border-radius: 8px;
@@ -140,7 +140,7 @@ select {
                 }
 
                 &.failure {
-                    background: #424242;
+                    background: #313144;
                     color: #ccc;
                 }
             }
@@ -156,31 +156,31 @@ select {
 
         &.has-success {
             background: rgba(76, 175, 80, 0.2);
-            color: #428944;
+            color: #9fffc1;
             font-weight: bold;
         }
 
         &.no-success {
             background: rgba(244, 67, 54, 0.2);
-            color: #f44336;
+            color: #ffabab;
         }
 
         // Inline weapon damage display
         .final-damage-value {
             display: inline;
-            color: #428944;
+            color: #9fffc1;
             font-weight: bold;
 
             .calculation {
                 font-size: 0.95rem;
-                color: #428944;
+                color: #9fffc1;
                 font-weight: 500;
             }
 
             .final-value {
                 font-size: 1.3rem;
                 font-weight: 900;
-                color: #428944;
+                color: #9fffc1;
                 padding: 0.2rem 0.4rem;
                 border-radius: 4px;
             }
@@ -225,38 +225,38 @@ select {
         &.reduced-to-zero {
             background: linear-gradient(
                 135deg,
-                rgba(76, 175, 80, 0.4) 0%,
-                rgba(46, 125, 50, 0.4) 100%
+                rgba(76, 175, 80, 0.18) 0%,
+                rgba(46, 125, 50, 0.18) 100%
             );
             border: 2px solid #4caf50;
 
             .complication-header {
                 font-size: 19px;
-                color: #666;
+                color: #c0e4e5;
                 margin-bottom: 1.2rem;
                 display: block;
                 font-weight: 500;
 
                 .complication-icon {
-                    color: #1b5e20;
+                    color: #9fffc1;
                     display: none;
                 }
 
                 .complication-title {
-                    color: #1b5e20;
+                    color: #9fffc1;
                 }
             }
 
             .complication-calculation {
-                color: #1b5e20;
+                color: #9fffc1;
             }
         }
 
         &.minor-complication {
             background: linear-gradient(
                 135deg,
-                rgba(255, 152, 0, 0.4) 0%,
-                rgba(245, 124, 0, 0.4) 100%
+                rgba(255, 152, 0, 0.18) 0%,
+                rgba(245, 124, 0, 0.18) 100%
             );
             border: 6px solid #ff9800;
             box-shadow:
@@ -265,16 +265,16 @@ select {
 
             .complication-header {
                 .complication-icon {
-                    color: #895607;
+                    color: #ffbf88;
                 }
 
                 .complication-title {
-                    color: #895607;
+                    color: #ffbf88;
                 }
             }
 
             .complication-calculation {
-                color: #895607;
+                color: #ffbf88;
             }
         }
 
@@ -291,19 +291,19 @@ select {
 
             .complication-header {
                 .complication-icon {
-                    color: #7b0b0b;
+                    color: #ffabab;
                     animation: shake 0.5s ease-in-out infinite;
                     filter: drop-shadow(0 0 12px rgba(244, 67, 54, 1));
                 }
 
                 .complication-title {
-                    color: #7b0b0b;
+                    color: #ffabab;
                     font-size: 15px;
                 }
             }
 
             .complication-calculation {
-                color: #7b0b0b;
+                color: #ffabab;
                 font-size: 2rem;
             }
         }
@@ -322,13 +322,13 @@ select {
 
             .complication-header {
                 .complication-icon {
-                    color: #ff4444;
+                    color: #ffabab;
                     animation: shake-intense 0.3s ease-in-out infinite;
                     filter: drop-shadow(0 0 20px rgba(255, 0, 0, 1));
                 }
 
                 .complication-title {
-                    color: #ff6b6b;
+                    color: #ffabab;
                     font-weight: 900;
                     text-shadow:
                         0 0 25px rgba(255, 0, 0, 1),
@@ -378,8 +378,8 @@ select {
             text-align: center;
             background: linear-gradient(
                 135deg,
-                rgba(0, 174, 255, 0.5) 0%,
-                rgba(76, 160, 228, 0.5) 100%
+                rgba(0, 174, 255, 0.18) 0%,
+                rgba(76, 160, 228, 0.18) 100%
             );
             border: 2px solid #1f32e2;
             margin-top: 1rem;
@@ -387,7 +387,7 @@ select {
             .damage-label {
                 font-size: 18px;
                 font-weight: bold;
-                color: #1f32e2;
+                color: #a3dcff;
                 text-transform: uppercase;
                 letter-spacing: 3px;
                 margin-bottom: 8px;
@@ -396,7 +396,7 @@ select {
 
             .calculation {
                 font-size: 14px;
-                color: #1f32e2;
+                color: #a3dcff;
                 margin-bottom: 0.2rem;
                 display: block;
                 font-weight: 500;
@@ -405,7 +405,7 @@ select {
             .final-value {
                 font-size: 2rem;
                 font-weight: 900;
-                color: #1f32e2;
+                color: #a3dcff;
                 line-height: 1;
             }
 
@@ -471,12 +471,12 @@ select {
                 rgba(76, 175, 80, 0.25) 0%,
                 rgba(46, 125, 50, 0.25) 100%
             );
-            color: #2e7d32;
+            color: #9fffc1;
             border: 2px solid #4caf50;
             box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
 
             .outcome-icon {
-                color: #4caf50;
+                color: #9fffc1;
             }
         }
 
@@ -486,12 +486,12 @@ select {
                 rgba(244, 67, 54, 0.25) 0%,
                 rgba(183, 28, 28, 0.25) 100%
             );
-            color: #b71c1c;
+            color: #ffabab;
             border: 2px solid #f44336;
             box-shadow: 0 2px 6px rgba(244, 67, 54, 0.3);
 
             .outcome-icon {
-                color: #f44336;
+                color: #ffabab;
             }
         }
     }
@@ -505,7 +505,7 @@ select {
 
         p {
             margin: 0;
-            color: #2e7d32;
+            color: #9fffc1;
             font-size: 1rem;
         }
     }
@@ -579,13 +579,13 @@ select {
         }
 
         #normal-dice-display {
-            color: #4caf50;
+            color: #9fffc1;
             font-weight: bold;
             font-size: 1.1rem;
         }
 
         #risk-dice-display {
-            color: #7b1fa2;
+            color: #e9c4ff;
             font-weight: bold;
             font-size: 1.1rem;
         }
@@ -593,13 +593,13 @@ select {
 
     #risk-dice-max {
         font-size: 0.85rem;
-        color: #999;
+        color: #c0e4e5;
         font-style: italic;
     }
 
     .notes {
         font-size: 0.8rem;
-        color: #999;
+        color: #c0e4e5;
         font-style: italic;
         margin: 0.25rem 0 0;
     }
@@ -640,7 +640,7 @@ select {
                 align-items: center;
                 justify-content: center;
                 border: 2px solid rgba(255, 255, 255, 0.2);
-                color: #999;
+                color: #c0e4e5;
                 font-size: 1rem;
             }
 
@@ -657,37 +657,37 @@ select {
                 display: flex;
                 align-items: center;
                 gap: 0.3rem;
-                color: #999;
-                font-size: 0.75rem;
+                color: #c0e4e5;
+                font-size: max(14px, 0.875rem);
 
                 i {
-                    color: #667eea;
+                    color: #a3dcff;
                 }
 
                 // Defense roll type
                 &.roll-type-defense {
-                    color: #2196f3;
+                    color: #a3dcff;
 
                     i {
-                        color: #2196f3;
+                        color: #a3dcff;
                     }
                 }
 
                 // Counter-attack roll type
                 &.roll-type-counterattack {
-                    color: #f44336;
+                    color: #ffabab;
 
                     i {
-                        color: #f44336;
+                        color: #ffabab;
                     }
                 }
 
                 // Attack roll type
                 &.roll-type-attack {
-                    color: #f44336;
+                    color: #ffabab;
 
                     i {
-                        color: #f44336;
+                        color: #ffabab;
                     }
                 }
             }
@@ -717,11 +717,11 @@ select {
                 border-color: #f44336;
 
                 .successes-label {
-                    color: #f44336;
+                    color: #ffabab;
                 }
 
                 .successes-value {
-                    color: #f44336;
+                    color: #ffabab;
                 }
             }
 
@@ -731,7 +731,7 @@ select {
                 background: rgba(244, 67, 54, 0.2);
                 border: 1px solid #f44336;
                 border-radius: 4px;
-                color: #f44336;
+                color: #ffabab;
                 font-weight: bold;
                 font-size: 0.9rem;
                 display: flex;
@@ -746,14 +746,14 @@ select {
 
             .successes-label {
                 font-size: 1.1rem;
-                color: #4caf50;
+                color: #9fffc1;
                 margin-right: 0.3rem;
             }
 
             .successes-value {
                 font-size: 1.3rem;
                 font-weight: 900;
-                color: #4caf50;
+                color: #9fffc1;
             }
         }
 
@@ -765,19 +765,19 @@ select {
                 justify-content: space-between;
                 align-items: center;
                 margin-bottom: 0.25rem;
-                font-size: 0.75rem;
+                font-size: max(14px, 0.875rem);
 
                 .dice-type-label {
                     font-weight: bold;
-                    color: #999;
+                    color: #c0e4e5;
 
                     &.risk-label {
-                        color: #ba68c8;
+                        color: #e9c4ff;
                     }
                 }
 
                 .dice-successes {
-                    color: #4caf50;
+                    color: #9fffc1;
                     font-weight: bold;
                 }
             }
@@ -796,17 +796,17 @@ select {
                 justify-content: center;
                 border-radius: 3px;
                 font-weight: bold;
-                font-size: 0.75rem;
+                font-size: max(14px, 0.875rem);
                 border: 1px solid transparent;
 
                 &.success {
-                    background: #4caf50;
+                    background: #185231;
                     color: #fff;
                     box-shadow: 0 2px 4px rgba(76, 175, 80, 0.4);
                 }
 
                 &.failure {
-                    background: #666;
+                    background: #313144;
                     color: #ccc;
                 }
 
@@ -816,8 +816,8 @@ select {
                     &.success {
                         background: linear-gradient(
                             135deg,
-                            #ba68c8 0%,
-                            #9c27b0 100%
+                            #713582 0%,
+                            #51206a 100%
                         );
                         color: #fff;
                         box-shadow: 0 2px 4px rgba(156, 39, 176, 0.6);
@@ -838,7 +838,7 @@ select {
                     }
 
                     &.failure {
-                        background: #424242;
+                        background: #313144;
                         color: #ccc;
                     }
                 }
@@ -851,7 +851,7 @@ select {
                 border-radius: 4px;
                 border-left: 3px solid #f44336;
                 font-size: 0.9rem;
-                color: #f44336;
+                color: #ffabab;
                 font-weight: bold;
             }
         }
@@ -871,21 +871,21 @@ select {
             &.minor {
                 background: linear-gradient(
                     135deg,
-                    rgba(255, 152, 0, 0.3) 0%,
-                    rgba(245, 124, 0, 0.3) 100%
+                    rgba(255, 152, 0, 0.18) 0%,
+                    rgba(245, 124, 0, 0.18) 100%
                 );
                 border: 3px solid #ff9800;
-                color: #995b00;
+                color: #ffbf88;
             }
 
             &.critical {
                 background: linear-gradient(
                     135deg,
-                    rgba(244, 67, 54, 0.4) 0%,
-                    rgba(211, 47, 47, 0.4) 100%
+                    rgba(244, 67, 54, 0.18) 0%,
+                    rgba(211, 47, 47, 0.18) 100%
                 );
                 border: 4px solid #a32e25;
-                color: #a32e25;
+                color: #ffabab;
                 box-shadow: 0 4px 12px rgba(244, 67, 54, 0.5);
             }
 
@@ -896,7 +896,7 @@ select {
                     rgba(0, 0, 0, 0.8) 100%
                 );
                 border: 6px solid #8b0000;
-                color: #ff4444;
+                color: #ffabab;
                 box-shadow: 0 0 20px rgba(139, 0, 0, 0.8);
                 animation: pulse-disaster 1s ease-in-out infinite;
             }
@@ -927,15 +927,15 @@ select {
                 padding-bottom: 2px;
                 margin-bottom: 4px;
                 border-bottom: 1px solid rgba(33, 150, 243, 0.3);
-                font-size: 0.75rem;
+                font-size: max(14px, 0.875rem);
                 font-weight: bold;
-                color: #1976d2;
+                color: #a3dcff;
                 text-transform: uppercase;
                 letter-spacing: 1px;
 
                 i {
                     font-size: 0.8rem;
-                    color: #2196f3;
+                    color: #a3dcff;
                 }
             }
 
@@ -956,7 +956,7 @@ select {
                     .comparison-label {
                         font-weight: 600;
                         color: #ddd;
-                        font-size: 0.75rem;
+                        font-size: max(14px, 0.875rem);
                     }
 
                     .comparison-value {
@@ -970,8 +970,8 @@ select {
                         &.attack {
                             background: linear-gradient(
                                 135deg,
-                                rgba(60, 244, 54, 0.3) 0%,
-                                rgba(61, 211, 47, 0.3) 100%
+                                rgba(60, 244, 54, 0.18) 0%,
+                                rgba(61, 211, 47, 0.18) 100%
                             );
                             border: 2px solid #24a01f;
                             color: #ffebee;
@@ -981,8 +981,8 @@ select {
                         &.defense {
                             background: linear-gradient(
                                 135deg,
-                                rgba(33, 150, 243, 0.3) 0%,
-                                rgba(25, 118, 210, 0.3) 100%
+                                rgba(33, 150, 243, 0.18) 0%,
+                                rgba(25, 118, 210, 0.18) 100%
                             );
                             border: 2px solid #2196f3;
                             color: #e3f2fd;
@@ -1013,60 +1013,60 @@ select {
                 &.success {
                     background: linear-gradient(
                         135deg,
-                        rgba(76, 175, 80, 0.3) 0%,
-                        rgba(46, 125, 50, 0.3) 100%
+                        rgba(76, 175, 80, 0.18) 0%,
+                        rgba(46, 125, 50, 0.18) 100%
                     );
                     border: 2px solid #4caf50;
                     color: #c8e6c9;
                     box-shadow: 0 2px 8px rgba(76, 175, 80, 0.4);
 
                     i {
-                        color: #4caf50;
+                        color: #9fffc1;
                     }
                 }
 
                 &.failed {
                     background: linear-gradient(
                         135deg,
-                        rgba(244, 67, 54, 0.3) 0%,
-                        rgba(183, 28, 28, 0.3) 100%
+                        rgba(244, 67, 54, 0.18) 0%,
+                        rgba(183, 28, 28, 0.18) 100%
                     );
                     border: 2px solid #f44336;
                     color: #ffcdd2;
                     box-shadow: 0 2px 8px rgba(244, 67, 54, 0.4);
 
                     i {
-                        color: #f44336;
+                        color: #ffabab;
                     }
                 }
 
                 &.tie {
                     background: linear-gradient(
                         135deg,
-                        rgba(158, 158, 158, 0.3) 0%,
-                        rgba(97, 97, 97, 0.3) 100%
+                        rgba(158, 158, 158, 0.18) 0%,
+                        rgba(97, 97, 97, 0.18) 100%
                     );
                     border: 2px solid #9e9e9e;
                     color: #e0e0e0;
                     box-shadow: 0 2px 8px rgba(158, 158, 158, 0.4);
 
                     i {
-                        color: #9e9e9e;
+                        color: #c0e4e5;
                     }
                 }
 
                 &.counterattack-win {
                     background: linear-gradient(
                         135deg,
-                        rgba(33, 150, 243, 0.3) 0%,
-                        rgba(25, 118, 210, 0.3) 100%
+                        rgba(33, 150, 243, 0.18) 0%,
+                        rgba(25, 118, 210, 0.18) 100%
                     );
                     border: 2px solid #2196f3;
                     color: #e3f2fd;
                     box-shadow: 0 2px 8px rgba(33, 150, 243, 0.4);
 
                     i {
-                        color: #2196f3;
+                        color: #a3dcff;
                     }
                 }
             }
@@ -1082,7 +1082,7 @@ select {
 
                 .damage-label {
                     display: block;
-                    font-size: 0.7rem;
+                    font-size: max(14px, 0.875rem);
                     font-weight: 600;
                     color: #cdffd8;
                     text-transform: uppercase;
@@ -1131,11 +1131,11 @@ select {
                 box-shadow: 0 2px 8px rgba(26, 23, 51, 0.2);
 
                 .comparison-header {
-                    color: #444;
+                    color: #c0e4e5;
                     border-bottom: 2px solid #444;
 
                     i {
-                        color: #444;
+                        color: #c0e4e5;
                     }
                 }
             }
@@ -1190,7 +1190,7 @@ select {
         width: 100%;
         padding: 0.5rem 0.75rem;
         min-height: 2.5rem;
-        background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        background: linear-gradient(135deg, #882938 0%, #6d1a28 100%);
         border: 2px solid #c62828;
         border-radius: 6px;
         color: white;
@@ -1209,7 +1209,7 @@ select {
         }
 
         &:hover {
-            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            background: linear-gradient(135deg, #6d1a28 0%, #53121d 100%);
             border-color: #b71c1c;
             box-shadow: 0 4px 12px rgba(244, 67, 54, 0.6);
             transform: translateY(-1px);
@@ -1221,7 +1221,7 @@ select {
         }
 
         &:disabled {
-            background: #666;
+            background: #313144;
             border-color: #555;
             cursor: not-allowed;
             opacity: 0.5;
@@ -1238,7 +1238,7 @@ select {
         width: 100%;
         padding: 0.5rem 0.75rem;
         min-height: 2.5rem;
-        background: linear-gradient(135deg, #ff6b35 0%, #e65100 100%);
+        background: linear-gradient(135deg, #843710 0%, #6c2c08 100%);
         border: 2px solid #bf360c;
         border-radius: 6px;
         color: white;
@@ -1257,7 +1257,7 @@ select {
         }
 
         &:hover {
-            background: linear-gradient(135deg, #e65100 0%, #bf360c 100%);
+            background: linear-gradient(135deg, #6c2c08 0%, #542105 100%);
             border-color: #bf360c;
             box-shadow: 0 4px 12px rgba(255, 107, 53, 0.6);
             transform: translateY(-1px);
@@ -1269,7 +1269,7 @@ select {
         }
 
         &:disabled {
-            background: #666;
+            background: #313144;
             border-color: #555;
             cursor: not-allowed;
             opacity: 0.5;
@@ -1310,7 +1310,7 @@ select {
                 align-items: center;
                 justify-content: center;
                 border: 2px solid rgba(255, 255, 255, 0.2);
-                color: #222;
+                color: #a3dcff;
                 font-size: 1rem;
             }
 
@@ -1345,8 +1345,8 @@ select {
                 &.defend-button {
                     background: linear-gradient(
                         135deg,
-                        #2196f3 0%,
-                        #1976d2 100%
+                        #154e81 0%,
+                        #143c67 100%
                     );
                     color: #fff;
                     border-color: #1565c0;
@@ -1354,8 +1354,8 @@ select {
                     &:hover {
                         background: linear-gradient(
                             135deg,
-                            #1976d2 0%,
-                            #1565c0 100%
+                            #143c67 0%,
+                            #102c4e 100%
                         );
                         box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
                         transform: translateY(-2px);
@@ -1365,8 +1365,8 @@ select {
                 &.counter-attack-button {
                     background: linear-gradient(
                         135deg,
-                        #f44336 0%,
-                        #d32f2f 100%
+                        #882938 0%,
+                        #6d1a28 100%
                     );
                     color: #fff;
                     border-color: #c62828;
@@ -1374,7 +1374,7 @@ select {
                     &:hover {
                         background: linear-gradient(
                             135deg,
-                            #d32f2f 0%,
+                            #6d1a28 0%,
                             #c62828 100%
                         );
                         box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
@@ -1385,8 +1385,8 @@ select {
                 &.cyber-defend-button {
                     background: linear-gradient(
                         135deg,
-                        #2196f3 0%,
-                        #1976d2 100%
+                        #154e81 0%,
+                        #143c67 100%
                     );
                     color: #fff;
                     border-color: #1565c0;
@@ -1396,8 +1396,8 @@ select {
                     &:hover {
                         background: linear-gradient(
                             135deg,
-                            #1976d2 0%,
-                            #1565c0 100%
+                            #143c67 0%,
+                            #102c4e 100%
                         );
                         box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
                         transform: translateY(-2px);
@@ -1407,8 +1407,8 @@ select {
                 &.cyber-counterattack-button {
                     background: linear-gradient(
                         135deg,
-                        #f44336 0%,
-                        #d32f2f 100%
+                        #882938 0%,
+                        #6d1a28 100%
                     );
                     color: #fff;
                     border-color: #c62828;
@@ -1418,7 +1418,7 @@ select {
                     &:hover {
                         background: linear-gradient(
                             135deg,
-                            #d32f2f 0%,
+                            #6d1a28 0%,
                             #c62828 100%
                         );
                         box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);

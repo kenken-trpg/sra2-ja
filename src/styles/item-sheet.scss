@@ -39,7 +39,7 @@
           margin-bottom: 1rem;
           padding: 0.5rem 1rem;
           background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, #4dd0e1 100%);
-          color: #fff;
+          color: var(--sr-text-color-dark);
           border: none;
           border-radius: var(--sr-border-radius-md);
           cursor: pointer;
@@ -83,7 +83,7 @@
 
               button {
                 background: #ff6b6b;
-                color: #fff;
+                color: var(--sr-text-color-dark);
                 border: none;
                 padding: 0.25rem 0.5rem;
                 border-radius: var(--sr-border-radius-md);
@@ -232,8 +232,8 @@
 
         .feat-type-badge {
           padding: 0.25rem 0.75rem;
-          background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-border-color) 100%);
-          color: #fff;
+          background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-color) 100%);
+          color: var(--sr-text-color-dark);
           border-radius: var(--sr-border-radius-md);
           font-size: 0.85rem;
           font-weight: 600;
@@ -243,8 +243,8 @@
 
         .recommended-level-badge {
           padding: 0.25rem 0.75rem;
-          background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-          color: #fff;
+          background: linear-gradient(135deg, #f093fb 0%, #ffadc1 100%);
+          color: var(--sr-text-color-dark);
           border-radius: var(--sr-border-radius-md);
           font-size: 0.85rem;
           font-weight: 600;
@@ -298,7 +298,7 @@
           }
 
           &.active {
-            background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-border-color) 100%);
+            background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-color) 100%);
             border-color: var(--sr-ui-color-active);
             color: #fff;
             box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
@@ -322,7 +322,6 @@
 
     /* Rating field - readonly */
     .form-group input[readonly] {
-      opacity: 0.7;
       background: rgba(74, 158, 255, 0.1);
       border-color: var(--sr-ui-color-active);
       cursor: not-allowed;
@@ -345,7 +344,7 @@
         margin-bottom: 1rem;
         padding: 0.5rem 1rem;
         background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, #4dd0e1 100%);
-        color: #fff;
+        color: var(--sr-text-color-dark);
         border: none;
         border-radius: var(--sr-border-radius-md);
         cursor: pointer;
@@ -384,7 +383,7 @@
 
             button {
               background: #ff6b6b;
-              color: #fff;
+              color: var(--sr-text-color-dark);
               border: none;
               padding: 0.25rem 0.5rem;
               border-radius: var(--sr-border-radius-md);
@@ -502,14 +501,14 @@
 
         label {
           font-size: 1rem;
-          color: #9c27b0;
+          color: #e9c4ff;
           margin-bottom: 0.5rem;
         }
 
         .recommended-level-value {
           font-size: 2rem;
           font-weight: bold;
-          color: #9c27b0;
+          color: #e9c4ff;
           text-align: center;
           padding: 0.5rem;
           background: rgba(15, 52, 96, 0.3);
@@ -536,7 +535,7 @@
           h4 {
             margin: 0 0 0.5rem 0;
             font-size: 0.9rem;
-            color: #9c27b0;
+            color: #e9c4ff;
             font-weight: 600;
           }
 
@@ -559,12 +558,12 @@
 
               .breakdown-label {
                 font-size: 0.85rem;
-                color: #9c27b0;
+                color: #e9c4ff;
               }
 
               .breakdown-value {
                 font-weight: 600;
-                color: #9c27b0;
+                color: #e9c4ff;
                 font-size: 0.9rem;
               }
             }
@@ -597,7 +596,6 @@
           i {
             font-size: 1.5rem;
             margin-bottom: 0.5rem;
-            opacity: 0.6;
           }
 
           p {
@@ -635,7 +633,7 @@
             transition: all 0.2s;
 
             &:hover {
-              color: #ff6b6b;
+              color: #ffabab;
               transform: scale(1.1);
             }
           }
@@ -705,7 +703,6 @@
           i {
             font-size: 1.5rem;
             margin-bottom: 0.5rem;
-            opacity: 0.6;
           }
 
           p {
@@ -729,11 +726,11 @@
             border-color: #ff6b6b;
 
             i.fa-unlink {
-              color: #ff6b6b;
+              color: #ffabab;
             }
 
             .target-name.error {
-              color: #ff6b6b;
+              color: #ffabab;
             }
           }
 
@@ -777,7 +774,7 @@
             transition: all 0.2s;
 
             &:hover {
-              color: #ff6b6b;
+              color: #ffabab;
               transform: scale(1.1);
             }
           }
@@ -898,7 +895,7 @@
               top: 0;
               bottom: 0;
               width: 3px;
-              background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-border-color) 100%);
+              background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-color) 100%);
               opacity: 0;
               transition: opacity 0.15s ease;
             }
@@ -947,7 +944,6 @@
                 &::before {
                   content: '🔍';
                   font-size: 1.2rem;
-                  opacity: 0.5;
                 }
               }
             }
@@ -961,15 +957,15 @@
 
               .result-name {
                 font-weight: 600;
-                color: #2c3e50;
+                color: #a3dcff;
                 font-size: 0.9rem;
                 transition: color 0.15s ease;
                 line-height: 1.3;
               }
 
               .result-pack {
-                font-size: 0.75rem;
-                color: #95a5a6;
+                font-size: max(14px, 0.875rem);
+                color: #c0e4e5;
                 font-style: normal;
                 line-height: 1.2;
               }
@@ -977,7 +973,7 @@
 
             .add-rr-target-btn {
               padding: 0.35rem 0.7rem;
-              background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-border-color) 100%);
+              background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-color) 100%);
               color: white;
               border: none;
               border-radius: var(--sr-border-radius-md);
@@ -986,7 +982,6 @@
               cursor: pointer;
               transition: all 0.2s ease;
               white-space: nowrap;
-              opacity: 0.7;
               transform: translateX(-4px);
               box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
 
@@ -1053,7 +1048,7 @@
             transition: all 0.2s;
 
             &:hover {
-              color: #ff6b6b;
+              color: #ffabab;
               transform: scale(1.1);
             }
           }
@@ -1163,7 +1158,7 @@
               top: 0;
               bottom: 0;
               width: 3px;
-              background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-border-color) 100%);
+              background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-color) 100%);
               opacity: 0;
               transition: opacity 0.15s ease;
             }
@@ -1213,7 +1208,6 @@
                 &::before {
                   content: '🔍';
                   font-size: 1.2rem;
-                  opacity: 0.5;
                 }
               }
             }
@@ -1237,7 +1231,7 @@
               }
 
               .result-pack {
-                font-size: 0.75rem;
+                font-size: max(14px, 0.875rem);
                 color: var(--sr-ui-color);
                 font-style: italic;
                 line-height: 1.2;
@@ -1250,7 +1244,7 @@
             .select-power-skill-btn,
             .select-power-spec-btn {
               padding: 0.35rem 0.7rem;
-              background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-border-color) 100%);
+              background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, var(--sr-ui-color) 100%);
               color: white;
               border: none;
               border-radius: var(--sr-border-radius-md);
@@ -1259,7 +1253,6 @@
               cursor: pointer;
               transition: all 0.2s ease;
               white-space: nowrap;
-              opacity: 0.7;
               transform: translateX(-4px);
               box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
 
@@ -1405,7 +1398,7 @@
                 width: 100%;
                 padding: 0.75rem 1rem;
                 background: linear-gradient(135deg, var(--sr-ui-color-active) 0%, #4dd0e1 100%);
-                color: #fff;
+                color: var(--sr-text-color-dark);
                 border: none;
                 border-radius: var(--sr-border-radius-md);
                 font-size: 0.95rem;
@@ -1446,7 +1439,7 @@
               }
 
               .result-pack {
-                font-size: 0.75rem;
+                font-size: max(14px, 0.875rem);
                 color: var(--sr-text-color-light);
                 font-style: italic;
               }
@@ -1456,7 +1449,7 @@
             .create-skill-btn-inline {
               padding: 0.4rem 0.8rem;
               background: linear-gradient(135deg, #4a9eff 0%, #74b0ff 100%);
-              color: #fff;
+              color: var(--sr-text-color-dark);
               border: none;
               border-radius: var(--sr-border-radius-md);
               font-size: 0.85rem;
@@ -1924,7 +1917,7 @@
 
         &.severe {
           .track-label {
-            color: #ff6b35;
+            color: #ffbf88;
           }
 
           .track-box input:checked+.box-circle,
@@ -1941,7 +1934,7 @@
 
         &.incapacitating {
           .track-label {
-            color: #c44569;
+            color: #ffabab;
           }
 
           .track-box input:checked+.box-circle,
@@ -2013,8 +2006,7 @@
       gap: 4px;
 
       .reference-label {
-        font-size: 0.75rem;
-        opacity: 0.8;
+        font-size: max(14px, 0.875rem);
         color: var(--neutral-light, #ccc);
       }
 

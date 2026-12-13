@@ -167,7 +167,7 @@
           padding: 0.5rem 0.75rem;
           margin-bottom: 0.75rem;
           font-size: 0.85rem;
-          color: #ff6b35;
+          color: #ffbf88;
           display: flex;
           align-items: center;
           gap: 0.5rem;
@@ -205,10 +205,10 @@
           .ice-status-icon {
             width: 16px;
             text-align: center;
-            font-size: 0.7rem;
+            font-size: max(14px, 0.875rem);
 
             &.deployed {
-              color: #2ecc71;
+              color: #9fffc1;
             }
 
             &.queued {
@@ -234,7 +234,7 @@
           }
 
           .ice-type-badge {
-            font-size: 0.75rem;
+            font-size: max(14px, 0.875rem);
             padding: 0.15rem 0.5rem;
             border-radius: 10px;
             background: rgba(0, 212, 255, 0.15);
@@ -262,7 +262,7 @@
               }
 
               &.remove-ice:hover {
-                color: #ff4757;
+                color: #ffabab;
                 background: rgba(255, 71, 87, 0.1);
               }
             }
