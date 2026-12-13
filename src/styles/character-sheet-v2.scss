@@ -10,16 +10,15 @@
     container-name: character-sheet;
 
     --dark-blue: rgb(14, 8, 40);
-    --light-blue: rgb(0, 229, 255);
+    --light-blue: #70eeff;
     --neutral-light: rgb(170, 249, 241);
     --blue: rgb(57, 77, 115);
-    --yellow: rgb(242, 188, 0);
+    --yellow: #ffda72;
     --bg-blue: #202a3e;
 
     /* Severe damage indicator - red background */
     .sheet-header.has-severe-damage,
-    .sheet-body.has-severe-damage,
-    .sheet-footer.has-severe-damage {
+    .sheet-body.has-severe-damage {
         background-color: rgba(255, 0, 0, 0.1) !important;
     }
 
@@ -42,7 +41,7 @@
             position: absolute;
             bottom: -16px;
             right: 8px;
-            font-size: 0.65rem;
+            font-size: max(14px, 0.875rem);
             padding: 0.15rem 0.4rem;
             border-radius: 8px;
             align-items: center;
@@ -59,7 +58,7 @@
             }
 
             &.offline {
-                color: #666;
+                color: #c0e4e5;
                 background: rgba(50, 50, 50, 0.6);
                 border-color: #444;
 
@@ -69,7 +68,7 @@
             }
 
             &.hot-sim {
-                color: #ff6b7a;
+                color: #ffabab;
                 background: rgba(255, 71, 87, 0.15);
                 border-color: rgba(255, 71, 87, 0.3);
 
@@ -123,13 +122,13 @@
             position: absolute;
             bottom: -16px;
             left: 8px;
-            font-size: 0.65rem;
+            font-size: max(14px, 0.875rem);
             padding: 0.15rem 0.4rem;
             border-radius: 8px;
             align-items: center;
             gap: 0.2rem;
             white-space: nowrap;
-            color: #b98cff;
+            color: #e9c4ff;
             background: rgba(156, 108, 255, 0.15);
             border: 1px solid rgba(156, 108, 255, 0.3);
             z-index: 2;
@@ -141,7 +140,7 @@
 
             // Muted default "physical" state
             &.physical {
-                color: #666;
+                color: #c0e4e5;
                 background: rgba(50, 50, 50, 0.6);
                 border-color: #444;
 
@@ -184,7 +183,7 @@
                     }
 
                     &.active {
-                        color: #b98cff;
+                        color: #e9c4ff;
                         font-weight: 600;
                     }
                 }
@@ -224,7 +223,7 @@
                 &.active {
                     background: var(--sr-ui-color-active);
                     border-color: var(--sr-ui-color-active);
-                    color: white;
+                    color: var(--sr-text-color-dark);
                     box-shadow: 0 0 12px rgba(0, 212, 255, 0.8);
                 }
 
@@ -270,7 +269,7 @@
                 }
 
                 .metatype-name-small {
-                    font-size: 0.7rem;
+                    font-size: max(14px, 0.875rem);
                     color: var(--neutral-light);
                     text-align: center;
                     line-height: 1;
@@ -456,7 +455,7 @@
 
                     &.severe {
                         .track-label {
-                            color: #ff6b35;
+                            color: #ffbf88;
                         }
 
                         .track-box input:checked + .box-circle,
@@ -473,7 +472,7 @@
 
                     &.incapacitating {
                         .track-label {
-                            color: #c44569;
+                            color: #ffabab;
                         }
 
                         .track-box input:checked + .box-circle,
@@ -500,7 +499,7 @@
                     text-wrap-mode: nowrap;
                     font-size: 0.85rem;
                     font-weight: 600;
-                    color: #9b59b6;
+                    color: #e9c4ff;
                     min-width: 60px;
                     text-align: right;
                 }
@@ -629,7 +628,7 @@
                 .temp-anarchy-label {
                     font-size: 1rem;
                     font-weight: 700;
-                    color: #9b59b6;
+                    color: #e9c4ff;
                     min-width: auto;
                     cursor: pointer;
                     padding: 0 4px;
@@ -804,7 +803,6 @@
                     }
 
                     div:nth-child(2) {
-                        opacity: 0.7;
                         color: white;
                         font-size: 1rem;
                     }
@@ -818,7 +816,6 @@
                     .name-wrapper.spe .name {
                         text-decoration: line-through;
                         font-style: italic;
-                        opacity: 0.6;
                     }
                 }
 
@@ -840,7 +837,7 @@
                         transform: translateY(-4px);
                         font-weight: normal;
                         font-size: 0.8rem;
-                        color: #999;
+                        color: #c0e4e5;
                         display: flex;
                         justify-content: space-between;
 
@@ -850,13 +847,12 @@
 
                         .advanced-level,
                         .advanced-cost {
-                            font-size: 0.75rem;
-                            color: #888;
+                            font-size: max(14px, 0.875rem);
+                            color: #c0e4e5;
                         }
 
                         .advanced-cost {
                             color: var(--yellow);
-                            opacity: 0.7;
                         }
 
                         .skill-rating-input {
@@ -865,8 +861,8 @@
                             background: rgba(255, 255, 255, 0.05);
                             border: 1px solid rgba(255, 255, 255, 0.2);
                             border-radius: 3px;
-                            color: #888;
-                            font-size: 0.75rem;
+                            color: #c0e4e5;
+                            font-size: max(14px, 0.875rem);
                             text-align: center;
 
                             &:focus {
@@ -891,7 +887,6 @@
                         .name-wrapper .name {
                             text-decoration: line-through;
                             font-style: italic;
-                            opacity: 0.6;
                         }
                     }
 
@@ -900,7 +895,6 @@
                         .name-wrapper .name.feat-name-inactive {
                             text-decoration: line-through;
                             font-style: italic;
-                            opacity: 0.6;
                         }
                     }
 
@@ -938,8 +932,7 @@
                             display: flex;
                             justify-content: space-between;
                             width: 100%;
-                            font-size: 0.7rem;
-                            opacity: 0.65;
+                            font-size: max(14px, 0.875rem);
                             font-weight: normal;
                             letter-spacing: 0;
                         }
@@ -1000,7 +993,6 @@
                         .fa {
                             font-size: 0.8rem;
                             transform: translateY(1px);
-                            opacity: 0.7;
                         }
                     }
 
@@ -1066,11 +1058,11 @@
                             }
 
                             &.delete {
-                                color: #ff6b7a;
+                                color: #ffabab;
 
                                 &:hover {
                                     background: rgba(255, 107, 122, 0.2);
-                                    color: #ff4757;
+                                    color: #ffabab;
                                 }
                             }
                         }
@@ -1116,7 +1108,7 @@
                 white-space: nowrap;
 
                 &.offline {
-                    color: #666;
+                    color: #c0e4e5;
                     border-color: #444;
                 }
 
@@ -1173,7 +1165,7 @@
                 justify-content: flex-end;
 
                 .effect {
-                    font-size: 0.7rem;
+                    font-size: max(14px, 0.875rem);
                     padding: 0.1rem 0.4rem;
                     border-radius: 8px;
                     background: var(--sr-ui-bg-color-dark);
@@ -1185,7 +1177,7 @@
 
                     &.hot-sim {
                         background: var(--sr-ui-bg-color-dark);
-                        color: #ff6b7a;
+                        color: #ffabab;
                     }
                 }
             }
@@ -1212,7 +1204,7 @@
                 padding: 0.2rem 0.5rem;
                 border-radius: var(--sr-border-radius-md);
                 font-size: 0.8rem;
-                color: #b98cff;
+                color: #e9c4ff;
                 background: var(--sr-ui-bg-color-dark);
                 border: 1px solid rgba(156, 108, 255, 0.4);
                 display: inline-flex;
@@ -1257,7 +1249,7 @@
                     }
 
                     &.active {
-                        color: #b98cff;
+                        color: #e9c4ff;
                         font-weight: 600;
                     }
                 }
@@ -1389,7 +1381,6 @@
                 .catchphrase-send {
                     color: var(--light-blue);
                     cursor: pointer;
-                    opacity: 0.7;
                     transition: opacity 0.2s;
 
                     &:hover {
@@ -1421,8 +1412,12 @@
         width: 100%;
         bottom: 0;
         left: 0;
-        background-color: rgba(57, 77, 115, 0.8);
+        background-color: #202a3e;
         line-height: 20px;
+
+        &.has-severe-damage {
+            background-color: #481b32;
+        }
 
         .footer-content {
             border-top: 1px solid var(--blue);
@@ -1481,8 +1476,7 @@
                 color: var(--neutral-light);
 
                 .reference-label {
-                    font-size: 0.75rem;
-                    opacity: 0.8;
+                    font-size: max(14px, 0.875rem);
                 }
 
                 .reference-input {
@@ -1503,7 +1497,7 @@
                     }
 
                     &::placeholder {
-                        color: rgba(170, 249, 241, 0.4);
+                        color: var(--sr-text-color-grey);
                     }
                 }
 
@@ -1602,7 +1596,7 @@
 
                     &.metatype-delete-btn:hover {
                         background: rgba(255, 0, 0, 0.3);
-                        color: #ff4444;
+                        color: #ffabab;
                     }
                 }
             }
@@ -1613,7 +1607,7 @@
             flex-direction: column;
             align-items: center;
             gap: 8px;
-            color: rgba(0, 229, 255, 0.5);
+            color: var(--sr-text-color-grey);
             font-size: 0.85rem;
 
             i {
@@ -1656,7 +1650,7 @@
                     border: 1px solid rgba(0, 229, 255, 0.2);
                     border-radius: 4px;
                     color: var(--neutral-light);
-                    font-size: 0.75rem;
+                    font-size: max(14px, 0.875rem);
                     font-weight: 600;
                     cursor: pointer;
                     transition: all 0.2s;
@@ -1683,7 +1677,7 @@
                     left: 10px;
                     top: 50%;
                     transform: translateY(-50%);
-                    color: rgba(0, 229, 255, 0.5);
+                    color: var(--sr-text-color-grey);
                     font-size: 0.85rem;
                     pointer-events: none;
                 }
@@ -1699,7 +1693,7 @@
                     transition: all 0.2s;
 
                     &::placeholder {
-                        color: rgba(255, 255, 255, 0.3);
+                        color: var(--sr-text-color-grey);
                     }
 
                     &:focus {
@@ -1798,13 +1792,13 @@
                         }
 
                         .result-pack {
-                            font-size: 0.7rem;
-                            color: rgba(255, 255, 255, 0.5);
+                            font-size: max(14px, 0.875rem);
+                            color: var(--sr-text-color-grey);
                         }
                     }
 
                     .no-results-text {
-                        color: rgba(255, 255, 255, 0.6);
+                        color: var(--sr-text-color-grey);
                         font-size: 0.85rem;
                     }
 
@@ -1815,7 +1809,7 @@
                         border: 1px solid rgba(0, 229, 255, 0.4);
                         border-radius: 4px;
                         color: var(--light-blue);
-                        font-size: 0.75rem;
+                        font-size: max(14px, 0.875rem);
                         font-weight: 600;
                         cursor: pointer;
                         transition: all 0.2s;
@@ -1849,7 +1843,7 @@
                         border: 1px solid rgba(0, 229, 255, 0.3);
                         border-radius: 4px;
                         color: var(--sr-text-color-light);
-                        font-size: 0.75rem;
+                        font-size: max(14px, 0.875rem);
                         margin-right: 8px;
                         cursor: pointer;
 
@@ -1860,7 +1854,7 @@
                     }
 
                     .already-exists-label {
-                        font-size: 0.75rem;
+                        font-size: max(14px, 0.875rem);
                         color: rgba(255, 215, 0, 0.8);
                         font-style: italic;
                     }
@@ -1953,14 +1947,13 @@
 
         .bookmark-item {
             padding: 2px 6px;
-            font-size: 0.75rem;
+            font-size: max(14px, 0.875rem);
         }
     }
 }
 
 // Orphan specializations (linked skill not on actor) - displayed in red/strikethrough but clickable
 .orphan-specialization {
-    opacity: 0.85;
     border-left: 2px solid var(--sr-text-color-error, #e74c3c) !important;
     position: relative; // Create stacking context for menu
 
@@ -1974,9 +1967,8 @@
             cursor: pointer;
 
             .missing-skill-hint {
-                font-size: 0.75rem;
+                font-size: max(14px, 0.875rem);
                 font-style: italic;
-                opacity: 0.8;
                 margin-left: 4px;
                 text-decoration: none;
                 display: inline-block;
@@ -2023,35 +2015,32 @@
 
 // Phantom RRs (RR on skills/specs not owned by actor) - displayed with ghost icon
 .phantom-rr {
-    opacity: 0.85;
     background: rgba(155, 89, 182, 0.1) !important;
-    border-left: 2px solid var(--sr-accent-color, #9b59b6) !important;
+    border-left: 2px solid var(--sr-accent-color, #e9c4ff) !important;
 
     .name-wrapper {
         .phantom-name {
-            color: var(--sr-accent-color, #9b59b6) !important;
+            color: var(--sr-accent-color, #e9c4ff) !important;
             font-style: italic;
 
             .phantom-hint {
-                font-size: 0.75rem;
+                font-size: max(14px, 0.875rem);
                 font-style: normal;
-                opacity: 0.7;
                 margin-left: 4px;
             }
         }
 
         .arrow {
-            color: var(--sr-accent-color, #9b59b6);
-            opacity: 0.6;
+            color: var(--sr-accent-color, #e9c4ff);
         }
     }
 
     .phantom-dice {
-        color: var(--sr-accent-color, #9b59b6) !important;
+        color: var(--sr-accent-color, #e9c4ff) !important;
     }
 
     .phantom-rr-value {
-        color: var(--sr-accent-color, #9b59b6) !important;
+        color: var(--sr-accent-color, #e9c4ff) !important;
         font-weight: bold;
     }
 
@@ -2084,7 +2073,7 @@
             color: #00d4ff;
 
             &.att {
-                color: #ff6b35;
+                color: #ffbf88;
             }
         }
 
@@ -2096,13 +2085,13 @@
             text-align: center;
 
             &.has-malus {
-                color: #ff6b35;
+                color: #ffbf88;
             }
         }
 
         .stat-malus-indicator {
-            font-size: 0.75rem;
-            color: #ff4757;
+            font-size: max(14px, 0.875rem);
+            color: #ffabab;
             font-weight: 600;
         }
 
@@ -2137,7 +2126,7 @@
     margin-left: 0.3rem;
 
     .cyberdeck-locked {
-        color: #ff1744;
+        color: #ffabab;
         font-size: 1rem;
         filter: drop-shadow(0 0 4px rgba(255, 23, 68, 0.8));
         animation: lock-glow 1.5s ease-in-out infinite;
@@ -2145,11 +2134,10 @@
 
     .cyberdeck-unlocked {
         font-size: 1.1rem;
-        opacity: 0.8;
     }
 
     .cyberdeck-lock-status {
-        font-size: 0.7rem;
+        font-size: max(14px, 0.875rem);
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -2246,11 +2234,11 @@
             }
 
             &.severe .damage-letter {
-                color: #ff6b35;
+                color: #ffbf88;
             }
 
             &.incapacitating .damage-letter {
-                color: #c44569;
+                color: #ffabab;
             }
 
             &.light .track-box {

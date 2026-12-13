@@ -184,7 +184,7 @@
                     border-radius: var(--sr-border-radius-xs);
 
                     &.no-target {
-                        opacity: 0.5;
+                        color: var(--sr-text-color-grey);
                     }
 
                     .target-portrait {
@@ -220,7 +220,7 @@
                     padding: 0.3rem;
                     background: rgba(255, 255, 255, 0.05);
                     border-radius: var(--sr-border-radius-xs);
-                    font-size: 0.75rem;
+                    font-size: max(14px, 0.875rem);
                     color: var(--sr-ui-color-active);
                     display: flex;
                     align-items: center;
@@ -244,7 +244,7 @@
                 }
 
                 .item-damage {
-                    font-size: 0.75rem;
+                    font-size: max(14px, 0.875rem);
                     color: var(--sr-text-color-grey);
                 }
             }
@@ -286,7 +286,7 @@
         }
 
         .cover-bonus-hint {
-            font-size: 0.72rem;
+            font-size: max(14px, 0.875rem);
             color: var(--sr-text-color-light, rgba(255, 255, 255, 0.55));
             font-style: italic;
             line-height: 1.2;
@@ -294,7 +294,7 @@
     }
 
     .section-title.invalid-range {
-        color: #f44336;
+        color: #ffabab;
         border-bottom-color: #f44336;
     }
 
@@ -304,8 +304,8 @@
         background: rgba(244, 67, 54, 0.2);
         border: 1px solid #f44336;
         border-radius: var(--sr-border-radius-xs);
-        color: #f44336;
-        font-size: 0.75rem;
+        color: #ffabab;
+        font-size: max(14px, 0.875rem);
         text-align: center;
     }
 
@@ -322,7 +322,7 @@
         &.invalid-range {
             border-color: #f44336;
             background: rgba(244, 67, 54, 0.1);
-            color: #f44336;
+            color: #ffabab;
         }
 
         option {
@@ -340,11 +340,11 @@
         background: rgba(139, 0, 0, 0.3);
         border: 1px solid rgba(139, 0, 0, 0.6);
         border-radius: var(--sr-border-radius-sm);
-        color: #ff6b6b;
+        color: #ffabab;
         font-size: 0.85rem;
 
         i {
-            color: #ff6b6b;
+            color: #ffabab;
         }
     }
 
@@ -407,7 +407,7 @@
             }
 
             &.forced input[type="radio"]:checked + span {
-                color: #ff6b6b;
+                color: #ffabab;
             }
         }
     }
@@ -440,7 +440,7 @@
             }
 
             .risk-dice-count {
-                color: #ba68c8; // Light purple color
+                color: #e9c4ff; // Light purple color
                 font-weight: bold;
             }
         }
@@ -466,7 +466,7 @@
                 }
 
                 .skill-type {
-                    font-size: 0.75rem;
+                    font-size: max(14px, 0.875rem);
                     color: var(--sr-text-color-grey);
                     font-style: italic;
                 }
@@ -557,8 +557,8 @@
                         &.dice-green {
                             background: linear-gradient(
                                 135deg,
-                                #4caf50 0%,
-                                #2e7d32 100%
+                                #185231 0%,
+                                #113b24 100%
                             );
                             border: 2px solid #4caf50;
                         }
@@ -566,8 +566,8 @@
                         &.dice-blue {
                             background: linear-gradient(
                                 135deg,
-                                #2196f3 0%,
-                                #1565c0 100%
+                                #154e81 0%,
+                                #102c4e 100%
                             );
                             border: 2px solid #2196f3;
                         }
@@ -575,8 +575,8 @@
                         &.dice-yellow {
                             background: linear-gradient(
                                 135deg,
-                                #ffeb3b 0%,
-                                #fbc02d 100%
+                                #685300 0%,
+                                #4d3b00 100%
                             );
                             border: 2px solid #ffeb3b;
                         }
@@ -584,8 +584,8 @@
                         &.dice-orange {
                             background: linear-gradient(
                                 135deg,
-                                #ff6f00 0%,
-                                #e65100 100%
+                                #843710 0%,
+                                #6c2c08 100%
                             );
                             border: 2px solid #ff6f00;
                         }
@@ -594,7 +594,7 @@
                             background: linear-gradient(
                                 135deg,
                                 #7d2a24 0%,
-                                #b71c1c 100%
+                                #53121d 100%
                             );
                             border: 2px solid #f44336;
                         }
@@ -604,8 +604,8 @@
                             // Purple background for risk dice
                             background: linear-gradient(
                                 135deg,
-                                #9000a9 0%,
-                                #7a008f 100%
+                                #4b165c 0%,
+                                #320f41 100%
                             ) !important;
                             border-color: #5a0068 !important; // Darker purple for border
                             position: relative;
@@ -620,11 +620,11 @@
 
                             // Apply risk color to icon based on data attribute
                             &[data-risk-color="green"] i {
-                                color: #4caf50;
+                                color: #9fffc1;
                             }
 
                             &[data-risk-color="blue"] i {
-                                color: #2196f3;
+                                color: #a3dcff;
                             }
 
                             &[data-risk-color="yellow"] i {
@@ -632,11 +632,11 @@
                             }
 
                             &[data-risk-color="orange"] i {
-                                color: #ff6f00;
+                                color: #ffbf88;
                             }
 
                             &[data-risk-color="red"] i {
-                                color: #f44336;
+                                color: #ffabab;
                             }
 
                             &:hover {
@@ -661,15 +661,15 @@
                     gap: 0.2rem;
 
                     .risk-dice-label {
-                        font-size: 0.75rem;
-                        color: #9c6cb1;
+                        font-size: max(14px, 0.875rem);
+                        color: #e9c4ff;
                         font-weight: bold;
                     }
                 }
 
                 .risk-dice-count-text {
                     font-size: 0.85rem;
-                    color: #9c6cb1;
+                    color: #e9c4ff;
                     font-weight: bold;
                     text-align: center;
                     margin-top: 0.3rem;
@@ -685,13 +685,13 @@
                     margin-top: 0.3rem;
 
                     &.risk-level-probability-low {
-                        color: #4caf50;
+                        color: #9fffc1;
                         background: rgba(76, 175, 80, 0.1);
                         border: 1px solid rgba(76, 175, 80, 0.3);
                     }
 
                     &.risk-level-probability-normal {
-                        color: #2196f3;
+                        color: #a3dcff;
                         background: rgba(33, 150, 243, 0.1);
                         border: 1px solid rgba(33, 150, 243, 0.3);
                     }
@@ -703,7 +703,7 @@
                     }
 
                     &.risk-level-probability-extreme {
-                        color: #f44336;
+                        color: #ffabab;
                         background: rgba(244, 67, 54, 0.1);
                         border: 1px solid rgba(244, 67, 54, 0.3);
                     }
@@ -729,7 +729,7 @@
             }
 
             .attribute-info {
-                font-size: 0.75rem;
+                font-size: max(14px, 0.875rem);
                 color: var(--sr-text-color-grey);
                 text-transform: capitalize;
             }
@@ -753,7 +753,7 @@
                 border-radius: var(--sr-border-radius-xs);
 
                 .summary-label {
-                    font-size: 0.7rem;
+                    font-size: max(14px, 0.875rem);
                     color: var(--sr-text-color-grey);
                     margin-bottom: 0.2rem;
                 }
@@ -768,7 +768,7 @@
 
         .rr-sources {
             .rr-sources-title {
-                font-size: 0.7rem;
+                font-size: max(14px, 0.875rem);
                 color: var(--sr-text-color-grey);
                 margin-bottom: 0.3rem;
             }
@@ -785,7 +785,7 @@
                     padding: 0.2rem 0.4rem;
                     background: rgba(255, 255, 255, 0.05);
                     border-radius: var(--sr-border-radius-xs);
-                    font-size: 0.7rem;
+                    font-size: max(14px, 0.875rem);
 
                     .rr-source-condition {
                         display: block;
@@ -822,7 +822,7 @@
                         }
 
                         .rr-source-value {
-                            color: #4caf50;
+                            color: #9fffc1;
                         }
                     }
                 }
@@ -859,11 +859,11 @@
                         text-align: right;
 
                         &.probability-low {
-                            color: #4caf50; // Green - Low to no risk
+                            color: #9fffc1; // Green - Low to no risk
                         }
 
                         &.probability-normal {
-                            color: #2196f3; // Blue - Normal risk
+                            color: #a3dcff; // Blue - Normal risk
                         }
 
                         &.probability-high {
@@ -871,7 +871,7 @@
                         }
 
                         &.probability-extreme {
-                            color: #f44336; // Red - Extreme risk
+                            color: #ffabab; // Red - Extreme risk
                         }
                     }
                 }
@@ -907,7 +907,7 @@
 
                     i {
                         color: var(--sr-ui-color-active);
-                        font-size: 0.75rem;
+                        font-size: max(14px, 0.875rem);
                     }
 
                     .quick-action-name {
@@ -966,11 +966,11 @@
             background: linear-gradient(
                 135deg,
                 var(--sr-ui-color-active) 0%,
-                var(--sr-ui-border-color) 100%
+                var(--sr-ui-color) 100%
             );
             border: 2px solid var(--sr-ui-color-active);
             border-radius: var(--sr-border-radius-md);
-            color: #fff;
+            color: var(--sr-text-color-dark);
             font-size: 1rem;
             font-weight: bold;
             cursor: pointer;

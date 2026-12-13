@@ -4,4 +4,5 @@ SRA2System.start();
 
 import "./styles/global.scss";
 import "./less/index.less";
+import "./styles/accessibility.scss";
 

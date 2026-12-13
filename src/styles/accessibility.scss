@@ -1,0 +1,165 @@
+// Foundry can supply light-theme text tokens while SRA2 paints a dark window.
+@mixin sra2-dark-surface {
+    background: #101028;
+    color-scheme: dark;
+    --color-text-primary: #edfffc;
+    --color-text-emphatic: #ffda72;
+    --color-text-secondary: #c0e4e5;
+    --color-text-subtle: var(--color-text-secondary);
+    --sr-text-color-grey: var(--color-text-secondary);
+    --sr-text-color-light: var(--color-text-primary);
+    --sr-ui-color: #70eeff;
+    --sr-ui-color-active: var(--color-text-emphatic);
+    --sr-ui-border-color: #799dbd;
+    --color-level-error: #ffabab;
+    color: var(--color-text-primary);
+
+    :focus-visible {
+        outline: 2px solid var(--color-text-emphatic);
+        outline-offset: 2px;
+    }
+}
+
+// Foundry sets a theme on the body and can override it on individual windows.
+// Keep system sheets and roll cards on their own dark surfaces.
+@mixin sra2-light-surface {
+    background: #f6fbff;
+    --color-text-primary: #101028;
+    --color-text-secondary: #304460;
+    --color-text-emphatic: #693300;
+    --color-text-subtle: var(--color-text-secondary);
+    --color-level-error: #92132c;
+    --sr-ui-color: #004963;
+    --sr-ui-border-color: #476382;
+    --sr-ui-bg-color: #e7f3fa;
+    --sr-ui-bg-color-hover: #d6e8f5;
+    --sr-ui-bg-color-active: #d6e8f5;
+    --sr-ui-bg-color-dark: #f6fbff;
+    --sr-ui-border-color-active: var(--color-text-emphatic);
+    --sr-text-color-flash: var(--color-text-emphatic);
+    --sr-jounal-bg-color: #f6fbff;
+    --sr-table-bg-even: #e7f3fa;
+    color-scheme: light;
+}
+
+body.sr-theme-sra2 :is(#module-management, #settings-config) {
+    .hint, .package-description, .package-metadata, .package-title .subtitle {
+        font-size: max(14px, 1rem);
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .hint, input::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 1;
+    }
+
+    .package-title .title-group :is(.title, .subtitle) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    search .filter.active, .package-description a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+}
+
+body.sr-theme-sra2 #settings-config aside nav.tabs button .count {
+    color: var(--color-text-secondary);
+}
+
+// Dice So Nice dims several labels and counts even on dark surfaces.
+body.sr-theme-sra2 .dsn-sidebar-tab {
+    :is(.dsn-sidebar-title, .dsn-toolbox-label, .dsn-toolbox-protect-row,
+        .dsn-toolbox-dice-label, .dsn-toolbox-dice-count, .dsn-toolbox-notice,
+        .dsn-toolbox-help-list) {
+        color: var(--color-text-primary);
+        font-size: max(14px, 1rem);
+        opacity: 1;
+    }
+
+    :is(.dsn-toolbox-protect-row, .dsn-toolbox-toggle) {
+        padding-inline-start: 0.5rem;
+    }
+
+    .dsn-toolbox-btn {
+        color: var(--sr-ui-color);
+        font-size: max(14px, 1rem);
+        opacity: 1;
+    }
+
+    .dsn-toolbox-clear-all {
+        color: var(--color-level-error);
+    }
+}
+
+body.sr-theme-sra2 {
+    :is(.application, .window-app, #sidebar-content.expanded, .dsn-sidebar-tab) {
+        @include sra2-dark-surface;
+    }
+
+    :is(.application, .window-app) .hint,
+    .window-app.sra2 .window-content .notes {
+        color: var(--color-text-secondary);
+        line-height: 1.5;
+        font-size: max(14px, 1rem);
+    }
+
+    .chat-message .nue {
+        color: var(--sr-text-color-light);
+    }
+
+    &.theme-light :is(.application, .window-app):not(.theme-dark, .sra2, .dsn-sidebar-tab, #chat-popout),
+    :is(.application, .window-app).theme-light:not(.sra2, .dsn-sidebar-tab, #chat-popout) {
+        @include sra2-light-surface;
+    }
+
+    // Previously saved generator summaries include inline opacity.
+    .chat-message .message-content > div[style*="--sr-ui-border-color"] [style*="opacity"] {
+        opacity: 1 !important;
+        font-size: max(14px, 1em);
+    }
+
+    .sra2 :is(.attribute-description, .effect, .cost-label),
+    .sra2-roll-result :is(.dice-type-label, .roll-type, .complication) {
+        font-size: max(14px, 0.875rem);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :is(.sra2, .sra2-roll-result, .sra2-combat-roll, .sra2-skill-roll) * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+        }
+    }
+
+    .application .window-header :is(.window-title, .window-icon) {
+        color: var(--color-text-primary);
+    }
+
+    #module-management {
+        .package-title {
+            padding-inline-start: 0.5rem;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            color: #fff;
+            background: #343449;
+
+            &.success { background: #185231; }
+            &.warning { background: #684500; }
+            &.error { background: #812326; }
+        }
+    }
+
+    .dsn-sidebar-tab .dsn-toolbox-footer {
+        opacity: 1;
+        font-size: max(14px, 0.875rem);
+
+        a {
+            color: var(--sr-ui-color);
+            text-decoration: underline;
+        }
+    }
+}
