@@ -1,6 +1,6 @@
 # 上流への Issue / PR 下書き
 
-[upstream-reports.md](../upstream-reports.md) の 20 項目のうち 19 項目を、上流
+[upstream-reports.md](../upstream-reports.md) の 22 項目のうち 21 項目を、上流
 （`VincentVk9373/sra2`）にそのまま投稿できる形に起こした下書き。
 §20（ほかの未定義キー 5 件）はまだ下書きにしていない。
 
@@ -25,13 +25,16 @@
 | [pr-03-npc-chat-summary-language.md](pr-03-npc-chat-summary-language.md) | PR | §16 §17 §18 | lang 3 + `npc-generator.ts` + テスト | 未投稿・実装済み・画面で確認済み |
 | [pr-04-generated-npc-folder.md](pr-04-generated-npc-folder.md) | PR | §15 | lang 3 + `npc-generator.ts` + 新規 helper + テスト | 未投稿・実装済み・画面で確認済み |
 | [pr-05-remove-tracked-artifacts.md](pr-05-remove-tracked-artifacts.md) | PR | §10 §11 §19 | 削除のみ（`packs.tgz` は残す） | 未投稿・実装済み・画面で確認済み |
+| [pr-06-low-light-astral-forms.md](pr-06-low-light-astral-forms.md) | PR | §21 | `enhanced-vision.ts` + テスト | 未投稿・実装済み・画面は本フォークで確認済み |
+| [pr-07-generated-weapon-strength.md](pr-07-generated-weapon-strength.md) | PR | §22 | `npc-generator.ts` + `item-feat.ts` + テスト | 未投稿・実装済み・画面は本フォークで確認済み |
 
 ## 出す順番の案
 
 #148 / #149 は 2026-11-24 にマージされ、v14.4.0 に入った。待つ理由はなくなった。
 
 1. `issue-01` は投稿済み。`issue-02` は §7 の文面を人間が確認してから。
-2. PR は 1 本ずつ。`pr-02` は投稿済みなので、反応を見て
+2. `pr-07` と `pr-06` は遊びに直接影響する不具合の修正なので、ほかより先に出す。
+3. 残りの PR は 1 本ずつ。`pr-02` は投稿済みなので、反応を見て
    `pr-01` → `pr-03` → `pr-05` → `pr-04`。
    `pr-03` は #148 の続きとして出せる。`pr-04` は移行処理を含み、判断材料が一番
    多いので最後。
