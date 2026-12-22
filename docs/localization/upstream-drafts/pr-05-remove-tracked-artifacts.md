@@ -1,17 +1,15 @@
 # PR 05: 追跡されている生成物の削除と、未使用 `label` の削除
 
 - 元の項目: upstream-reports.md §10 §11 §19
-- 状態: 未投稿
+- 状態: 未投稿。実装済み（ローカルブランチ `fix/remove-tracked-leftovers`、`60b442c`、
+  `cfa0009` = v14.6.0 から分岐、未プッシュ）。PR 01〜03 のブランチとは衝突しない
+- 変更: 削除 15 ファイル、`src/module/helpers/npc-generator.ts`（`label` を消すだけ）
+- **`packs.tgz` は削除しない。** 旧パック `anarchy-acteurs`（アクター 160）と
+  `anarchy-objets`（アイテム 559）の実データで、アクターは今の `src/packs` に 1 体も無い。
+  消すかどうかは作者が決めることなので、本文で尋ねるだけにした。
 - 本フォークとの違い: 未使用チャンクのうち `complication-data-*` 3 組は本フォークにも残っている。
-- 確認: `cfa0009`（v14.6.0）で対象はすべて残っている。見直しで、どこからも参照されない
-  ビルド済みチャンク 4 組が見つかったので追加した（`public/index.mjs` を含む全 mjs / ts /
-  json / hbs / yml を名前で検索して 0 件）。投稿時に再ビルドされていたら確かめ直す。
-- `packs.tgz` を参照するスクリプトやワークフローは無い。リリース時のパックは
-  `tools/compendium/packCompendiumsToPublic.mjs` が作っている。
-- 変更: 削除 16 ファイル、`src/module/helpers/npc-generator.ts`（`label` を消すだけ）
-- LevelDB の再現確認は `classic-level` で行った（upstream-reports.md §11）。
-- `packs.tgz` は作者がパック配布に使っている可能性がある。消す前に聞く形にしてある。
-- `## Testing` は上流から切ったブランチで実際に確かめてからチェックを付ける（未実施）。
+- 投稿までに上流が再ビルドしていたら、未使用チャンクの名前を確かめ直す。
+- 残り: Foundry での起動確認（`## Testing` の未チェックの項目）。
 
 ---
 
@@ -26,25 +24,19 @@ Three clean-ups, no behaviour change.
 ```
 public/packs/anarchy-items-en/{CURRENT,LOCK,LOG}
 public/packs/anarchy-items-fr/{CURRENT,LOCK,LOG}
-public/packs/packs.tgz
-src/module/config/complication-data.ts.bak
 ```
 
-`CURRENT` points at `MANIFEST-000024`, which is not committed, so a fresh clone has a LevelDB that **can't be opened**. With `classic-level` (what Foundry uses):
+`CURRENT` points at `MANIFEST-000024`, which is not committed, so in a fresh clone these two packs **can't be opened** (`MANIFEST-000024: No such file or directory`, with the `classic-level` library Foundry uses). `npm run pack:compendiums` replaces them with working packs, but then the four changed files show up in `git status`. With this PR the working tree stays clean.
 
-```
-committed state → IO error: …/MANIFEST-000024: No such file or directory
-empty directory → created fresh, opens fine
-no directory    → created fresh, opens fine
-```
+**When you pull this**, git deletes those files from your working copy, which breaks the local `en` and `fr` packs. Running `npm run pack:compendiums` rebuilds them. If you have edits made in Foundry that are not in `src/packs` yet, run `npm run unpack:compendiums` before pulling.
 
-So the committed files are worse than having nothing. This PR removes them from the index (`git rm --cached` for the pack directories, plain delete for the `.bak`).
+This also removes `src/module/config/complication-data.ts.bak`, an older copy of `complication-data.ts`.
 
-**Question:** is `packs.tgz` something you use for distributing the packs? Nothing in the repository refers to it, and the release workflow builds the packs with `packCompendiumsToPublic.mjs`. If so I'll drop it from this PR.
+**Question:** `public/packs/packs.tgz` is tracked too, and I left it alone. It holds the old `anarchy-acteurs` and `anarchy-objets` packs, and its 160 actors are not in `src/packs`. Nothing in the repository refers to it, but the release workflow copies all of `public/`, so it should end up in every release zip. Do you want to keep it there, move it, or delete it?
 
 ## 2. Built chunks that nothing loads
 
-Each rebuild with a new hash leaves the previous chunk behind. These four (each with its `.map`) are no longer referenced by `public/index.mjs` or anything else:
+Each rebuild with a new hash leaves the previous chunk behind. These four (each with its `.map`) are no longer referenced by `public/index.mjs` or anything else, and the `.mjs` files are copied into the release as well:
 
 ```
 public/complication-data-11hSTXbu.mjs
@@ -57,19 +49,11 @@ The ones in use, `complication-data-C1wnYYhS.mjs` and `npc-drone-data-D9VyEE6s.m
 
 ## 3. Unused `label` in the cyberdeck program table
 
-`src/module/helpers/npc-generator.ts:1446` builds a table of `{ field, label }`, but only `field` is ever read:
-
-```ts
-const programs = [
-  { field: 'cyberdeckBiofeedback', label: 'Biofeedback' },
-  …
-];
-```
-
-The `label`s are never shown, but they look like UI strings to anyone auditing for untranslated text. This removes them and leaves a list of fields. If you meant to display them, the cyberdeck feat's existing locale keys would be the place to read them from.
+`src/module/helpers/npc-generator.ts:1446` builds a table of `{ field, label }`, but only `field` is ever read, so the table is now a plain list of fields. If you meant to display the labels, the cyberdeck feat's existing locale keys would be the place to read them from.
 
 ## Testing
 
-- [ ] `npm run build` and `npm test` pass.
-- [ ] The complication suggestions and the rigger drones (the two lazily loaded chunks) still work.
-- [ ] Fresh clone: Foundry creates the packs normally.
+- [x] `npm test`, `npm run typecheck` and `npm run build` pass.
+- [x] In a fresh clone, `pack:compendiums` builds the en, fr and de packs, all three open, and `git status` is clean afterwards.
+- [x] Generated 200 deckers with the same random seed before and after: the results are identical.
+- [ ] In Foundry, the complication suggestions and the rigger drones (the two lazily loaded chunks) still work.

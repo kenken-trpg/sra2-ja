@@ -21,8 +21,8 @@
 | --- | --- | --- | --- |
 | 1 | アイテム検索のロケールキー 5 件が全言語で未定義 | 通知にキー文字列がそのまま出る | Bug（本フォークで修正） |
 | 2 | マニフェストの cover 画像が存在しない | パッケージ一覧で画像が割れる | Bug |
-| 3 | `en` の Compendium 翻訳にフランス語が残存（説明文 145 件） | 英語環境で説明文がフランス語 | Bug |
-| 4 | `sra2.anarchy-objets.json` の `id` が 6 件重複 | 一方の訳が到達不能 | Bug |
+| 3 | `en` の Compendium 翻訳にフランス語が残存（説明文 145 件） | 実害なし（使われていないファイル） | 要質問 |
+| 4 | `sra2.anarchy-objets.json` の `id` が 6 件重複 | 実害なし（使われていないファイル） | 要質問 |
 | 5 | NPC ジェネレーターの仏英名の食い違い 4 件（うち 2 件は原書で仏名が誤りと確定） | 言語によって別の装備に見える | Bug |
 | 6 | `Bus / Truck` と `Bus / Semi-trailer` の不一致（原書は後者） | 同じ車種が 2 つの名前で出る | 軽微 |
 | 7 | `ICE` の表記（原書の用語集は `IC`、`ice` は口語形） | 用語 | 要相談 |
@@ -77,6 +77,11 @@
 
 ## 3. `en` の Compendium 翻訳にフランス語が残存
 
+> **2026-12-22 訂正: 利用者への影響は無い。** `public/lang/en/` は廃止された旧パック
+> （`anarchy-acteurs` / `anarchy-objets` / `sra2-skills`）用の Babele 翻訳で、`system.json` に
+> 旧パックは無く、`initializeBabele()` の呼び出しも無効（`sra2-system.ts:187`）。§4 も同じ。
+> 上流には「まだ必要なファイルか」と尋ねるだけにする。
+
 `public/lang/en/` の翻訳ファイルで、英語訳のはずの値がフランス語のまま。
 
 | ファイル | エントリ | フランス語が残る `name` | 同 `description` |
@@ -95,6 +100,8 @@
 `name` 側には `"Armor mystique"` のような**途中まで訳された値**もある。
 
 ## 4. `sra2.anarchy-objets.json` の `id` が 6 件重複
+
+> §3 の訂正のとおり、使われていないファイルなので利用者への影響は無い。
 
 `id`（フランス語名が鍵）が重複しているため、同じ鍵の 2 件目以降は到達しない。
 
@@ -240,6 +247,10 @@ public/packs/packs.tgz
 
 **コミットされているほうが、何もコミットされていない場合より悪い。**
 
+`packs.tgz` は残骸ではなく、旧パック `anarchy-acteurs`（アクター 160）と `anarchy-objets`
+（アイテム 559）の実データ。アクターは今の `src/packs` に無いので、上流向けの PR では
+削除せず、扱いを尋ねる。
+
 **本フォークでは除去した。** 不完全な LevelDB、`packs.tgz`、古い
 `src/module/config/complication-data.ts.bak` は作業ツリーから除去し、ローカルの
 既存ファイルを `local/upstream-backups/` へ退避した。再生成したパックは Git 管理外。
@@ -268,11 +279,13 @@ public/packs/packs.tgz
 ## 14. `spec_la-rue` の英語がフランス語のまま
 
 Compendium 翻訳 `public/lang/en/sra2.anarchy-objets.json:2379` で、
-`"Spé : La rue"` の英語が `Spec: La rue` のまま。
+`"Spé : La rue"` の英語が `Spec: La rue` のまま。このファイルは使われていないが（§3）、
+**現在の英語パックにも同じ名前が残っている**ので、報告するのはそちら
+（`src/packs/anarchy-items-en/specialization_Sp____La_rue_W2YzD0HKMXLbC654.json`）。
 
 本フォークの `en.json` にも `SRA2.NPC_GEN.SPECS.spec_la-rue` = `Spec: La rue` が
 あるが、`NPC_GEN` は本フォークが追加した名前空間で、上流の値を写したもの。
-上流に報告する場所は Compendium 翻訳のほう。本フォークの `en.json` を
+上流に報告する場所は上の英語パックのほう。本フォークの `en.json` を
 走査してフランス語が残っていた値は、この 1 件だけだった。原書の専門化名は `la rue` なので、
 英語は `Spec: Street` が妥当。
 
