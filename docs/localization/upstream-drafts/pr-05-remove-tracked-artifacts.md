@@ -57,3 +57,5 @@ The ones in use, `complication-data-C1wnYYhS.mjs` and `npc-drone-data-D9VyEE6s.m
 - [x] In a fresh clone, `pack:compendiums` builds the en, fr and de packs, all three open, and `git status` is clean afterwards.
 - [x] Generated 200 deckers with the same random seed before and after: the results are identical.
 - [ ] In Foundry, the complication suggestions and the rigger drones (the two lazily loaded chunks) still work.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

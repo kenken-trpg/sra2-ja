@@ -53,3 +53,5 @@ Foundry returns an undefined key unchanged, so nothing is logged — the key jus
 
 - [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `item-search-messages.test.ts` checks every message in en, fr and de, and fails without the fix.
 - [ ] In Foundry, added an item from the character sheet's search: the notification is translated.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

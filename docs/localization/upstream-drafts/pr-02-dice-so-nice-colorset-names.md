@@ -49,3 +49,5 @@ Two new keys, read with `game.i18n.localize()` in `registerDiceSoNice()`:
 
 - [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `dice-so-nice.test.ts` checks the registered names in en, fr and de.
 - [ ] With Dice So Nice enabled, the colorset picker shows the names in the client language (en / fr / de).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -22,7 +22,7 @@
 | [pr-01-item-search-locale-keys.md](pr-01-item-search-locale-keys.md) | PR | §1 | lang 3 + `item-search.ts` + テスト | 未投稿・実装済み（画面は未確認） |
 | [pr-02-dice-so-nice-colorset-names.md](pr-02-dice-so-nice-colorset-names.md) | PR | §9 | lang 3 + `dice-so-nice.ts` + テスト | 未投稿・実装済み（画面は未確認） |
 | [pr-03-npc-chat-summary-language.md](pr-03-npc-chat-summary-language.md) | PR | §16 §17 §18 | lang 3 + `npc-generator.ts` + テスト | 未投稿・実装済み（画面は未確認） |
-| [pr-04-generated-npc-folder.md](pr-04-generated-npc-folder.md) | PR | §15 | lang 3 + `npc-generator.ts` + 新規 helper | 未投稿 |
+| [pr-04-generated-npc-folder.md](pr-04-generated-npc-folder.md) | PR | §15 | lang 3 + `npc-generator.ts` + 新規 helper + テスト | 未投稿・実装済み（画面は未確認） |
 | [pr-05-remove-tracked-artifacts.md](pr-05-remove-tracked-artifacts.md) | PR | §10 §11 §19 | 削除のみ（`packs.tgz` は残す） | 未投稿・実装済み（画面は未確認） |
 
 ## 出す順番の案
@@ -42,6 +42,9 @@
   `needsLocaleText()` など日本語向けの分岐、フォーク独自のテスト）は除く。
 - ブランチは `prfork`（`kenken-trpg/sra2`）に、`upstream/master` から切る。
   本フォークの `master` から切ると 80 件以上の無関係なコミットが乗る。
+- PR 本文の末尾に Claude Code の表記を入れてある（マージ済みの #148 / #149 と同じ）。
+  上流に AI 利用の可否を書いた文書は無いが、上流自身のコミットにも Claude の
+  共同作成者表記が 121 件ある（2026-12-22 時点）。
 - フランス語・ドイツ語の新規文言は本フォークで用意した仮のもの。PR 本文で
   確認してほしいと明記してある。
 - ロケールキー名は本フォークと異なる場合がある（上流の既存の名前空間に

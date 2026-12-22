@@ -1,19 +1,18 @@
 # PR 04: 生成 NPC フォルダを名前ではなく flag で探す
 
 - 元の項目: upstream-reports.md §15
-- 状態: 未投稿
+- 状態: 未投稿。実装済み（ローカルブランチ `fix/generated-npc-folder-flag`、`29569ec`、
+  `cfa0009` = v14.6.0 から分岐、未プッシュ）。PR 01〜03・05 のブランチとは衝突しない
 - 本フォークとの違い:
-  - flag のスコープは `SYSTEM.id`。本フォークでは `sra2-ja`、上流では `sra2` になる
-    （コードは同じ）。
-  - 既存フォルダの移行候補から `生成済み` を除き、`Generated` / `Généré` だけにする。
-  - 本フォークのキーは `SRA2.NPC_GENERATOR.FOLDER`。上流にもそのまま置ける。
-- 確認: `cfa0009`（v14.6.0）でも同じ実装。行番号を更新し、独語の値（仮）を足した。
+  - flag のスコープは `SYSTEM.id`。本フォークでは `sra2-ja`、上流では `sra2` になる。
+  - 引き継ぐ既存フォルダは `Generated` だけ。上流が作るフォルダは必ずこの名前なので、
+    `Généré` などまで含めると、利用者が自分で作ったフォルダを取り込む恐れがある。
 - 変更ファイル: 新規 `src/module/helpers/npc-folder.ts`、`src/module/helpers/npc-generator.ts`、
-  `public/lang/{en,fr,de}.json`
-- **上流は今フォルダ名を翻訳していない**ので、「今壊れている」話ではない。
-  「翻訳できるようにすると壊れるので、その前に直す」という提案。差分の割に
-  得るものが小さいため、出すのは最後でよい。上流が不要と言えば取り下げる。
-- `## Testing` は上流から切ったブランチで実際に確かめてからチェックを付ける（未実施）。
+  `public/lang/{en,fr,de}.json`、新規 `src/module/__tests__/npc-folder.test.ts`
+- **上流は今フォルダ名を翻訳していない**ので、今困るのは手で名前を変えたときだけ。
+  差分の割に得るものが小さいため、出すのは最後でよい。上流が不要と言えば取り下げる。
+- 仏語・独語のフォルダ名は仮。PR 本文で確認を依頼している。
+- 残り: Foundry での確認（`## Testing` の未チェックの項目）。
 
 ---
 
@@ -28,23 +27,24 @@ let folder = game.folders?.find((f) => f.type === "Actor" && f.name === "Generat
 if (!folder) folder = await Folder.create({ name: "Generated", … });
 ```
 
-So the name can't be localized: as soon as it is, every world that already has a `Generated` folder gets a second one. Renaming the folder by hand has the same effect today.
+So if a GM renames the folder, the next generated NPC goes into a new `Generated` folder. It also means the name can't be localized: every world that already has the folder would get a second one.
 
 ## Fix
 
 A small helper, `generatedNPCFolder()` in `src/module/helpers/npc-folder.ts`:
 
 1. Return the Actor folder that has the flag `sra2.generatedNPCs`, if any.
-2. Otherwise, adopt an existing unflagged folder named `Generated` or `Généré` (or the current translation) by setting the flag on it, and return it.
-3. Otherwise, create a new folder named from `SRA2.NPC_GENERATOR.FOLDER` (en `Generated`, fr `Généré`, de `Generiert`; the French and German names are my own, please check them), with the flag already set.
+2. Otherwise, take an existing Actor folder named `Generated`, set the flag on it, and return it. Its name is not changed.
+3. Otherwise, create a new folder with the flag already set, named from the new key `SRA2.NPC_GENERATOR.FOLDER`: en `Generated`, fr `Généré`, de `Generiert`.
 
-After the first run every world has a flagged folder, and the name no longer matters — users can rename it, and changing the client language doesn't split it.
+From then on the name no longer matters: the folder can be renamed, and changing the client language doesn't split it. **The French and German names are my own, please check them.**
 
-The one case this can't recover: a folder that was renamed by hand **before** this change. It has no flag and no known name, so a new folder is created once.
+The one case this can't recover is a folder that was renamed by hand **before** this change. It has no flag and no known name, so a new folder is created once.
 
 ## Testing
 
-- [ ] Existing world with a `Generated` folder: the next generated NPC goes into it, and the folder gets the flag.
-- [ ] Renamed the flagged folder, then generated again: same folder.
-- [ ] Fresh world in fr: a `Généré` folder is created.
-- [ ] `npm test` passes.
+- [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `npc-folder.test.ts` covers the three cases above, a rename followed by a language change, folders that must be left alone, and generating riggers with their drones into a renamed folder.
+- [ ] In Foundry, in a world with a `Generated` folder: the next generated NPC goes into it, and still does after renaming the folder.
+- [ ] In Foundry, in a fresh world in French: a `Généré` folder is created.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

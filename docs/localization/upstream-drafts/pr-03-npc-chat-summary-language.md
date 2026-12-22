@@ -54,3 +54,5 @@ In French, the labels, weapons and cyberware are unchanged; the skills now use t
 
 - [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `npc-chat-summary.test.ts` runs the generator for all nine archetypes in en, fr and de, checks the summary against the created items, and fails without the fix.
 - [ ] In Foundry, generated several NPCs in en, fr and de; the chat summary matches the sheet in each.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
