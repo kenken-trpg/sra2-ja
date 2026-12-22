@@ -5,7 +5,7 @@
 §20（ほかの未定義キー 5 件）はまだ下書きにしていない。
 
 **投稿済みは issue-01（[#156](https://github.com/VincentVk9373/sra2/issues/156)）、pr-02（[#157](https://github.com/VincentVk9373/sra2/pull/157)）、
-pr-07（[#158](https://github.com/VincentVk9373/sra2/pull/158)）。** 残りは未投稿で、
+pr-07（[#158](https://github.com/VincentVk9373/sra2/pull/158)）。** issue-02 は投稿を見送る。残りは未投稿で、
 投稿するかどうか・いつ出すかは人間が決める。
 本文は英語（マージ済みの PR #148 / #149 と同じ書き方）。各ファイルの
 `---` より上は本フォーク用のメモで、投稿するのは `---` より下だけ。
@@ -20,7 +20,7 @@ pr-07（[#158](https://github.com/VincentVk9373/sra2/pull/158)）。** 残りは
 | ファイル | 種別 | 元の項目 | 上流での変更 | 状態 |
 | --- | --- | --- | --- | --- |
 | [issue-01-data-inconsistencies.md](issue-01-data-inconsistencies.md) | Issue | §2 §5 §6 §12 §13 §14（§3 §4 は質問のみ） | なし（報告のみ） | 投稿済み [#156](https://github.com/VincentVk9373/sra2/issues/156) |
-| [issue-02-ice-term-and-dead-template.md](issue-02-ice-term-and-dead-template.md) | Issue | §7 §8 | なし（相談） | 未投稿・**§7 は文面を人間が確認** |
+| [issue-02-ice-term-and-dead-template.md](issue-02-ice-term-and-dead-template.md) | Issue | §7 §8 | なし（相談） | **投稿見送り**（不具合ではなく実害もないため） |
 | [pr-01-item-search-locale-keys.md](pr-01-item-search-locale-keys.md) | PR | §1 | lang 3 + `item-search.ts` + テスト | 未投稿・実装済み・画面で確認済み |
 | [pr-02-dice-so-nice-colorset-names.md](pr-02-dice-so-nice-colorset-names.md) | PR | §9 | lang 3 + `dice-so-nice.ts` + テスト | 投稿済み [#157](https://github.com/VincentVk9373/sra2/pull/157) |
 | [pr-03-npc-chat-summary-language.md](pr-03-npc-chat-summary-language.md) | PR | §16 §17 §18 | lang 3 + `npc-generator.ts` + テスト | 未投稿・実装済み・画面で確認済み |
@@ -33,7 +33,7 @@ pr-07（[#158](https://github.com/VincentVk9373/sra2/pull/158)）。** 残りは
 
 #148 / #149 は 2026-11-24 にマージされ、v14.4.0 に入った。待つ理由はなくなった。
 
-1. `issue-01` は投稿済み。`issue-02` は §7 の文面を人間が確認してから。
+1. `issue-01` は投稿済み。`issue-02` は投稿を見送る（2026-12-22 に決定）。
 2. `pr-07` は投稿済み。`pr-06` も遊びに直接影響する不具合の修正なので、ほかより先に出す。
 3. 残りの PR は 1 本ずつ。`pr-02` は投稿済みなので、反応を見て
    `pr-01` → `pr-03` → `pr-05` → `pr-04`。
