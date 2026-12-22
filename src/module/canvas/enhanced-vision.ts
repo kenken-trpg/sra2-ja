@@ -27,7 +27,7 @@
 
 import { SYSTEM } from '../config/system.js';
 
-import { ASTRAL_AURA_VERTEX, debounceWithMaxWait, isAstralFormToken, requestCutout } from './astral-vision.js';
+import { ASTRAL_AURA_VERTEX, canSeeAstralForm, debounceWithMaxWait, isAstralFormToken, requestCutout } from './astral-vision.js';
 
 declare const foundry: any;
 declare const canvas: any;
@@ -391,6 +391,9 @@ export function registerEnhancedVisionCanvasClasses(): void {
     get isVisible(): boolean {
       const visible = super.isVisible;
       if (visible || !failedVisibilityTestOnly(this)) return visible;
+      // The parent class may be hiding an astral form from mundane viewers:
+      // physical eyes, however good, must not bring it back
+      if (isAstralFormToken(this) && !canSeeAstralForm(this)) return false;
       const mode = getInnateDetection(this);
       if (!mode) return false;
       (this as any).detectionFilter = mode.constructor.getDetectionFilter() ?? null;
