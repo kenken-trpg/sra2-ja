@@ -1,13 +1,17 @@
 # PR 02: Dice So Nice のカラーセット名を翻訳可能に
 
 - 元の項目: upstream-reports.md §9
-- 状態: 未投稿
+- 状態: 未投稿。実装済み（ローカルブランチ `fix/dice-so-nice-colorset-names`、`7548503`、
+  `cfa0009` = v14.6.0 から分岐、未プッシュ）
 - 本フォークとの違い: なし。`src/module/helpers/dice-so-nice.ts` の修正と
   `SRA2.DICE_SO_NICE.*` をそのまま持ち込める（`ja.json` 分だけ除く）。
-- 変更ファイル: `src/module/helpers/dice-so-nice.ts`、`public/lang/{en,fr,de}.json`
+- 変更ファイル: `src/module/helpers/dice-so-nice.ts`、`public/lang/{en,fr,de}.json`、
+  新規 `src/module/__tests__/dice-so-nice.test.ts`
 - 確認: `cfa0009`（v14.6.0）で未修正。該当コードと行番号は v14.3.3 から変化なし。
 - v14.4.0 で `de.json` が増えたので、独語の値も足した。仏語・独語の新規文言は仮。
-- `## Testing` は上流から切ったブランチで実際に確かめてからチェックを付ける（未実施）。
+- Dice So Nice 6.4.6 のソースで、`description` が選択欄のラベルになることと、
+  `diceSoNiceReady` が Foundry の `ready` より後に呼ばれることを確認した。
+- 残り: Foundry の画面での確認（`## Testing` の未チェックの項目）。
 
 ---
 
@@ -43,5 +47,5 @@ Two new keys, read with `game.i18n.localize()` in `registerDiceSoNice()`:
 
 ## Testing
 
+- [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `dice-so-nice.test.ts` checks the registered names in en, fr and de.
 - [ ] With Dice So Nice enabled, the colorset picker shows the names in the client language (en / fr / de).
-- [ ] `npm test` passes.

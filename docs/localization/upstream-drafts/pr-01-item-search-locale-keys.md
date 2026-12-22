@@ -1,77 +1,55 @@
 # PR 01: アイテム検索の未定義ロケールキー
 
 - 元の項目: upstream-reports.md §1
-- 状態: 未投稿
+- 状態: 未投稿。実装済み（ローカルブランチ `fix/item-search-locale-keys`、`c5f0e28`、
+  `cfa0009` = v14.6.0 から分岐、未プッシュ）
+- 実装時に分かったこと: 以前の下書きは「追加ボタンにキーが出る」としていたが**誤り**。
+  シートは自前で一覧を組み立て、定義済みの `SRA2.SEARCH.*` を使っている。
+  `buildSearchResultsHtml()` はどこからも呼ばれない。実害があるのは通知だけ。
 - 本フォークとの違い:
   - 本フォークは `item-search.ts` を `src/module/helpers/` へ移したが、上流向けには
-    **移動しない**（差分が大きくなり、テスト 5 本の `vi.mock` パスも変わる）。
-  - キーは本フォークと同じ `SRA2.ITEM_SEARCH.*`（en / fr の値も同じ）。
-- 変更ファイル: `item-search.ts`、`public/lang/{en,fr,de}.json`
-- 確認: `cfa0009`（v14.6.0）で未修正。該当コードと行番号は v14.3.3 から変化なし。
-- v14.4.0 で `de.json` が増えたので、独語の値も足した。仏語・独語の新規文言は仮。PR 本文で確認を依頼している。
-- `## Testing` は上流から切ったブランチで実際に確かめてからチェックを付ける（未実施）。
+    **移動しない**（差分が大きくなり、テストの `vi.mock` パスも変わる）。
+  - 本フォークは `SRA2.ITEM_SEARCH.*` を新設したが、上流向けには既存の `SRA2.SEARCH` に
+    足した。
+- 変更ファイル: `item-search.ts`、`public/lang/{en,fr,de}.json`、
+  新規 `src/module/__tests__/item-search-messages.test.ts`
+- 仏語・独語の新規文言は仮。PR 本文で確認を依頼している。
+- 残り: Foundry の画面での確認（`## Testing` の未チェックの項目）。
 
 ---
 
-**Title:** fix(item-search): define the five locale keys the search results use
+**Title:** fix(item-search): define the locale keys the notifications use
 
 ## Problem
 
-The item search on the character sheet shows raw locale keys instead of text. For example, the add button on every search result reads `SRA2.SKILLS.ADD`.
+Adding an item from the search on the character sheet shows a raw locale key instead of a message: the notification reads `SRA2.SKILLS.ADDED`.
 
-`item-search.ts` uses five keys that do not exist in `en.json`, `fr.json` or `de.json`:
+`addItemToActorFromUuid()` in `item-search.ts` uses four keys that do not exist in `en.json`, `fr.json` or `de.json`:
 
-| Key | Where |
+| Key | When |
 | --- | --- |
-| `SRA2.SKILLS.ADD` | add button on each result (`:294`) |
-| `SRA2.SKILLS.ITEM_NOT_FOUND` | notification (`:353`) |
-| `SRA2.ALREADY_EXISTS` | notification (`:359`) |
-| `SRA2.SKILLS.ADDED` | notification (`:365`) |
-| `SRA2.SKILLS.ERROR_ADDING` | notification (`:370`) |
+| `SRA2.SKILLS.ADDED` | the item was added (`:365`) |
+| `SRA2.ALREADY_EXISTS` | the actor already has it (`:359`) |
+| `SRA2.SKILLS.ITEM_NOT_FOUND` | the UUID does not resolve (`:353`) |
+| `SRA2.SKILLS.ERROR_ADDING` | adding it failed (`:370`) |
 
-Foundry returns an undefined key unchanged, so there is no error — the key just appears in the UI. All five are in the built `public/index.mjs`, so this is live code, reached from `character-sheet-v2.ts`.
+Foundry returns an undefined key unchanged, so nothing is logged — the key just appears in the UI.
 
 ## Fix
 
-The search is not limited to skills (it adds feats, specializations and so on), so instead of adding more keys under `SKILLS`, the five strings go into a new `SRA2.ITEM_SEARCH` section:
+- Three new keys in the existing `SRA2.SEARCH` section, which the sheet's search already uses: `ADDED`, `ITEM_NOT_FOUND` and `ERROR_ADDING`.
+- The duplicate warning uses the existing `SRA2.SKILLS.ALREADY_EXISTS` (`{name} is already on this character`).
+- `buildSearchResultsHtml()` in the same file has two similar problems: an undefined `SRA2.SKILLS.ADD`, and a label that would show `{name}` literally. Nothing calls it at the moment, so this is not visible; I pointed it at the existing `SRA2.SEARCH.ADD` and `SRA2.SEARCH.ALREADY_ON_SHEET`. If you would rather delete it, that works too.
 
-```json
-"ITEM_SEARCH": {
-    "ADD": "Add",
-    "ITEM_NOT_FOUND": "Item not found",
-    "ALREADY_EXISTS": "{name} is already on this character",
-    "ADDED": "{name} has been added",
-    "ERROR_ADDING": "Could not add the item"
-}
-```
+| Key | en | fr | de |
+| --- | --- | --- | --- |
+| `ADDED` | `{name} has been added` | `{name} a été ajouté` | `{name} wurde hinzugefügt` |
+| `ITEM_NOT_FOUND` | `Item not found` | `Objet introuvable` | `Gegenstand nicht gefunden` |
+| `ERROR_ADDING` | `Could not add the item` | `Impossible d'ajouter l'objet` | `Der Gegenstand konnte nicht hinzugefügt werden` |
 
-`ALREADY_EXISTS` keeps the wording of the existing `SRA2.SKILLS.ALREADY_EXISTS`.
-
-A related one-liner: the "already on this character" label at `:286` uses `SRA2.SKILLS.ALREADY_EXISTS` with `localize()`, but the string has a `{name}` placeholder, so the result list shows `{name} is already on this character` literally. It now uses `format()` with the result's name and the same `ITEM_SEARCH.ALREADY_EXISTS` key as the notification.
-
-**The French and German values are my own, please check them:**
-
-```json
-"ITEM_SEARCH": {
-    "ADD": "Ajouter",
-    "ITEM_NOT_FOUND": "Objet introuvable",
-    "ALREADY_EXISTS": "{name} est déjà sur ce personnage",
-    "ADDED": "{name} a été ajouté",
-    "ERROR_ADDING": "Impossible d’ajouter l’objet"
-}
-```
-
-```json
-"ITEM_SEARCH": {
-    "ADD": "Hinzufügen",
-    "ITEM_NOT_FOUND": "Gegenstand nicht gefunden",
-    "ALREADY_EXISTS": "{name} ist bereits auf diesem Charakter",
-    "ADDED": "{name} wurde hinzugefügt",
-    "ERROR_ADDING": "Der Gegenstand konnte nicht hinzugefügt werden"
-}
-```
+**The French and German values are my own, please check them.**
 
 ## Testing
 
-- [ ] `npm run build`, then searched for an item on a character sheet: the button reads *Add* / *Ajouter* / *Hinzufügen*, and adding, re-adding and a failed lookup each show a translated notification.
-- [ ] `npm test` passes.
+- [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `item-search-messages.test.ts` checks every message in en, fr and de, and fails without the fix.
+- [ ] In Foundry, added an item from the character sheet's search: the notification is translated.

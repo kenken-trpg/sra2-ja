@@ -19,7 +19,7 @@
 
 | # | 内容 | 影響 | 種別 |
 | --- | --- | --- | --- |
-| 1 | ロケールキー 5 件が全言語で未定義 | UI にキー文字列がそのまま出る | Bug（本フォークで修正） |
+| 1 | アイテム検索のロケールキー 5 件が全言語で未定義 | 通知にキー文字列がそのまま出る | Bug（本フォークで修正） |
 | 2 | マニフェストの cover 画像が存在しない | パッケージ一覧で画像が割れる | Bug |
 | 3 | `en` の Compendium 翻訳にフランス語が残存（説明文 145 件） | 英語環境で説明文がフランス語 | Bug |
 | 4 | `sra2.anarchy-objets.json` の `id` が 6 件重複 | 一方の訳が到達不能 | Bug |
@@ -38,29 +38,32 @@
 | 17 | 生成チャットの `Armes :` が全言語でフランス語 | 同上 | Bug（本フォークで修正） |
 | 18 | 生成チャットの武器・サイバーウェア名と技能名がフランス語 | 英語環境でも装備名・技能名が仏語 | Bug（本フォークで修正） |
 | 19 | 参照されないビルド済みチャンク 4 組が追跡されている | 実害なし（不要なファイル） | 軽微 |
+| 20 | §1 以外のロケールキー 5 件も全言語で未定義 | 通知とシートにキー文字列がそのまま出る | Bug（本フォークで修正） |
 
 ---
 
-## 1. ロケールキー 5 件が全言語で未定義
+## 1. アイテム検索のロケールキー 5 件が全言語で未定義
 
 リポジトリ直下の `item-search.ts` が参照する次の 5 キーは `en.json` / `fr.json` / `de.json` の
 どれにも存在しない。Foundry は未定義キーをキー文字列のまま返すので、
-エラーにはならず **UI にそのまま出る**。
+エラーにはならず、通知の 4 件は **UI にそのまま出る**。
 
 | キー | 出る場所 |
 | --- | --- |
-| `SRA2.SKILLS.ADD` | 検索結果の追加ボタンのラベル（`item-search.ts:294`） |
+| `SRA2.SKILLS.ADD` | 出ない（呼ばれない `buildSearchResultsHtml()` の中、`item-search.ts:294`） |
 | `SRA2.SKILLS.ITEM_NOT_FOUND` | 通知 |
 | `SRA2.ALREADY_EXISTS` | 通知 |
 | `SRA2.SKILLS.ADDED` | 通知 |
 | `SRA2.SKILLS.ERROR_ADDING` | 通知 |
 
-ビルド後の `public/index.mjs` に 5 件すべて含まれており、死んだコードではない。
+通知は `character-sheet-v2.ts` から呼ばれる `addItemToActorFromUuid()` が出す。
+検索結果の一覧はシートが自前で組み立て、定義済みの `SRA2.SEARCH.*` を使うため、
+追加ボタンの表示は正常（以前この項目に「追加ボタンにキーが出る」と書いたのは誤り）。
 
 もう 1 件、同じファイルの `:286`（「既に追加済み」ラベル）は既存の
 `SRA2.SKILLS.ALREADY_EXISTS` を使っているが、`{name}` を含む文字列を
 `localize()` で読んでいるため `{name} is already on this character` と
-**プレースホルダがそのまま出る**。
+プレースホルダが残る。これも呼ばれない関数の中なので、画面には出ない。
 
 **本フォークでは修正した。** 検索処理を `src/module/helpers/item-search.ts` に移し、
 検査対象へ含めた。追加ボタンと通知を共通の `SRA2.ITEM_SEARCH.*` に揃え、
@@ -370,3 +373,21 @@ public/gemini-image-UMVabYzt.mjs
 ```
 
 本フォークには `complication-data-*` の 3 組が残っている（`gemini-image` は除去済み）。
+
+## 20. §1 以外のロケールキー 5 件も全言語で未定義
+
+§1 の実装中に、静的に書かれたキーを `en.json` と突き合わせて見つけた。
+`fr.json` / `de.json` にも無い。行番号は `cfa0009`（v14.6.0）のもの。
+
+| キー | 場所 | 出る場所 |
+| --- | --- | --- |
+| `SRA2.FEATS.FIRST_FEAT_TRANSFERRED` | `feat-sheet.ts:1642` | 「最初の特徴」の指定を移したときの通知 |
+| `SRA2.ROLL_DIALOG.NO_SKILL_SELECTED` | `roll-dialog.ts:1721` | 防御技能が未選択のときの警告 |
+| `SRA2.ICE.CANNOT_ATTACK` | `combat-helpers.ts:530` | 攻撃できない種別の ICE で攻撃したときの警告 |
+| `SRA2.FEATS.VEHICLE_CREATION_ERROR` | `sheet-helpers.ts:429` | 車両アクターの作成に失敗したときの通知 |
+| `SRA2.COMMON.REFERENCE` | `actor-character-sheet-v2.hbs:1797` | シート下部の参照欄のラベル（詳細モード） |
+
+上の 2 件は `localize(…) || '英文'` と予備の文を書いているが、`localize()` は未定義の
+キーをそのまま返す（空にならない）ので、予備の文は使われない。
+
+**本フォークでは 5 件とも en / fr / ja に定義済み。** 上流向けの下書きはまだ無い。
