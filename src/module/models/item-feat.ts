@@ -101,7 +101,8 @@ export const WEAPON_TYPES = {
   },
   "shotguns": {
     vd: 8, melee: "disadvantage", short: "ok", medium: "disadvantage", long: "none",
-    linkedSkill: "ranged-weapons", linkedSpecialization: "spec_shotguns",
+    // No dedicated specialization: shotguns fall under Spec: Rifles
+    linkedSkill: "ranged-weapons", linkedSpecialization: "spec_rifles",
     linkedDefenseSkill: "athletics", linkedDefenseSpecialization: "spec_ranged-defense"
   },
   "sniper-rifles": { 
@@ -714,6 +715,29 @@ export class FeatDataModel extends foundry.abstract.TypeDataModel<any, Item> {
         required: true,
         initial: false,
         label: "SRA2.FEATS.AWAKENED.ASTRAL_PROJECTION"
+      }),
+      // Dual-natured being: present on both planes, always perceives the astral
+      dualNature: new fields.BooleanField({
+        required: true,
+        initial: false,
+        label: "SRA2.FEATS.AWAKENED.DUAL_NATURE"
+      }),
+      // Astral being (spirit, elemental): can leave the physical plane for its astral form
+      astralBeing: new fields.BooleanField({
+        required: true,
+        initial: false,
+        label: "SRA2.FEATS.AWAKENED.ASTRAL_BEING"
+      }),
+      // Enhanced vision granted by the feat (cybereyes, goggles, trait, power)
+      thermographicVision: new fields.BooleanField({
+        required: true,
+        initial: false,
+        label: "SRA2.VISION.THERMOGRAPHIC"
+      }),
+      lowLightVision: new fields.BooleanField({
+        required: true,
+        initial: false,
+        label: "SRA2.VISION.LOW_LIGHT"
       }),
       sorcery: new fields.BooleanField({
         required: true,

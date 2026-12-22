@@ -1,16 +1,16 @@
 {
-  "folder": "kKwx2vcWEEbV2AEx",
-  "name": "Spé : Shotguns",
-  "type": "specialization",
-  "_id": "F4TjEFjge33f8cbV",
-  "img": "icons/svg/item-bag.svg",
+  "folder": "xL17mVTtofGU6Wr9",
+  "name": "Feuerwaffen",
+  "type": "skill",
+  "_id": "hYWpTubhE2FAuhJl",
+  "img": "systems/sra2/icons/weapons/Ares-viper-Silvergun.svg",
   "system": {
-    "linkedSkill": "ranged-weapons",
-    "linkedAttribute": "agility",
     "description": "",
+    "rating": 2,
+    "linkedAttribute": "agility",
     "bookmarked": false,
     "reference": "",
-    "slug": "spec_shotguns"
+    "slug": "ranged-weapons"
   },
   "effects": [],
   "flags": {},
@@ -30,5 +30,5 @@
     "default": 0,
     "F3lXq8iBrCRfMlEL": 3
   },
-  "_key": "!items!F4TjEFjge33f8cbV"
+  "_key": "!items!hYWpTubhE2FAuhJl"
 }

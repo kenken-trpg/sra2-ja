@@ -35,20 +35,19 @@ function localized(group: string, key: string, fr: string, en: string): string {
 }
 
 /**
- * Whether the generator's tables are being read in a language the player did
- * not ask for. The tables ship French and English only, so this is true for
- * every other language, and it is the signal to put the locale's own text on
- * top of whatever the table gave.
+ * Whether this locale has its own text to put on top of the generator's
+ * French/English tables. Only Japanese does: the dictionaries passed as
+ * `override` are Japanese, so any other language (German included) must keep
+ * the English fallback.
  */
 export function needsLocaleText(): boolean {
-  const lang = game.i18n?.lang;
-  return lang !== 'fr' && lang !== 'en';
+  return game.i18n?.lang === 'ja';
 }
 
 /**
  * One entry of a table that carries both bundled languages. `override` is
  * this locale's own text when there is one, and it wins only where the player
- * is not reading one of the two languages the table is written in.
+ * reads the locale those overrides are written in.
  */
 export function tableText(fr: string, en: string, override?: string): string {
   if (override && needsLocaleText()) return override;
@@ -69,12 +68,12 @@ export function localeText(text: string, override?: string): string {
  * about it.
  *
  * The generator clones its skills and specializations out of the compendium,
- * which ships in English and French only, so in any other language the clone
+ * which ships in English, French and German, so in any other language the clone
  * arrives with a name from whichever of the two was used as the fallback.
  * Putting the locale's own name back on top is the only way those items read
  * in the player's language without a translated pack.
  *
- * It answers null for en and fr: there the pack IS the player's language, and
+ * It answers null for en, fr and de: there the pack IS the player's language, and
  * its names are the ones to keep. The two differ in places (`Spé : C&R
  * drones` in the pack against `Spé : C/R drones` here), and the pack is the
  * side the rest of the system shows.
@@ -83,7 +82,7 @@ export function compendiumNameOverride(
   group: 'SKILLS' | 'SPECS',
   key: string,
 ): string | null {
-  if (game.i18n?.lang === generatorLang()) return null;
+  if (['en', 'fr', 'de'].includes(game.i18n?.lang ?? 'en')) return null;
   const path = `SRA2.NPC_GEN.${group}.${key}`;
   const translated = game.i18n?.localize(path);
   return translated && translated !== path ? translated : null;

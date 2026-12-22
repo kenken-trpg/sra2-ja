@@ -14,6 +14,17 @@
         }
     },
     "SRA2": {
+        "VISION": {
+            "TITLE": "視覚",
+            "THERMOGRAPHIC": "熱映像視野",
+            "THERMOGRAPHIC_HINT": "トークンの視覚が有効なシーンで、視線の通る範囲にいる生物・車両・ドローンの熱源を暗闇でも見ることができます。",
+            "LOW_LIGHT": "低光量視野",
+            "LOW_LIGHT_HINT": "トークンの視覚が有効なシーンで、完全な暗闇（暗さレベル1）でない限り、暗がりにあるものを色なしで見ることができます。"
+        },
+        "ASTRAL": {
+            "FORM": "アストラル体",
+            "FORM_SYNC_ERROR": "アストラル体のトークンを作成または削除できませんでした"
+        },
         "SHEET": {
             "CHARACTER": "詳細",
             "CHARACTER_V2": "ラン中",
@@ -37,7 +48,10 @@
                 "LABEL": "アストラル状態",
                 "PHYSICAL": "物理",
                 "PERCEPTION": "アストラル知覚",
-                "PROJECTION": "アストラル投射"
+                "PROJECTION": "アストラル投射",
+                "DUAL": "二元生物",
+                "MATERIALIZED": "物質化",
+                "ASTRAL": "アストラル体"
             },
             "SECTION": {
                 "IDENTITY": "アイデンティティ",
@@ -939,6 +953,11 @@
                 "SECTION_TITLE": "覚醒者の能力",
                 "ASTRAL_PERCEPTION": "アストラル知覚",
                 "ASTRAL_PROJECTION": "アストラル投射",
+                "ASTRAL_TITLE": "アストラル界",
+                "DUAL_NATURE": "二元生物",
+                "DUAL_NATURE_HINT": "常に両方の界に存在し、切り替えなくてもアストラル界を知覚します。",
+                "ASTRAL_BEING": "アストラル存在（精霊、エレメンタル）",
+                "ASTRAL_BEING_HINT": "物理界を離れてアストラル体になり（アストラル知覚がなければ見えず、壁を通り抜ける）、その後ふたたび物質化できます。",
                 "SORCERY": "呪術",
                 "CONJURATION": "召喚",
                 "ADEPT": "アデプト",
@@ -1117,6 +1136,14 @@
                 "BALANCED": "アナーキー（バランス）",
                 "SR6": "Shadowrun 6",
                 "SR5": "Shadowrun 5"
+            },
+            "AURA_ESSENCE": {
+                "TITLE": "オーラ：エッセンスの減少を表示（ハウスルール）",
+                "DESC": "アストラル界で、エッセンスが6を下回った存在のオーラを暗くし、黒い斑点で覆います。ルール上、エッセンスはアストラル観察の判定でしか読み取れません。ルールに従う場合はオフのままにしてください。"
+            },
+            "THERMOGRAPHIC_SCENERY": {
+                "TITLE": "熱映像視野：暗闇で周囲の風景も見える",
+                "DESC": "熱映像視野を持つキャラクターは、視線の通る限り、暗闇の風景を寒色の暗い色調で見分けられます。オフにすると、熱源（生物・車両・ドローン）だけが見えます。"
             }
         },
         "ANARCHY_COUNTER": {
@@ -1179,6 +1206,13 @@
             "RANGE_NONE": "なし",
             "AOE_ZONE": "効果範囲（3m／ゾーン）",
             "AOE_THRESHOLD_BONUS": "を防御閾値に加算",
+            "REROLL": "振り直し",
+            "CANNOT_REROLL": "このロールではダイスを振っていないため（NPCモード）、振り直しできません",
+            "CANNOT_REROLL_TWICE": "このロールはすでに振り直した結果なので、もう一度振り直すことはできません",
+            "REROLL_NOT_ALLOWED": "このロールを振り直せるのは、ロールした本人かGMだけです",
+            "REROLL_NO_ACTOR": "振り直すアクターが見つかりませんでした",
+            "SUPERSEDED_BY_REROLL": "この結果は振り直しで置き換えられました",
+            "REROLLED_BANNER": "このロールは振り直されました。下の新しい結果を参照してください",
             "AOE_NONE": "範囲なし",
             "RISK_REDUCTION": "リスク軽減",
             "RR": "RR",
@@ -1218,7 +1252,8 @@
             "EDIT": "編集",
             "DELETE": "削除",
             "LEVEL": "レベル:",
-            "ADVANCED_MODE": "詳細モード"
+            "ADVANCED_MODE": "詳細モード",
+            "NPC_MODE": "NPCモード（ダイスを振らずに閾値を使用）"
         },
         "RR": {
             "PHANTOM_TOOLTIP": "技能なしで使用できるRR － 能力値でロールします",
@@ -1279,7 +1314,6 @@
                 "spec_defense": "専門化：防御",
                 "spec_pistols": "専門化：ピストル",
                 "spec_rifles": "専門化：ライフル",
-                "spec_shotguns": "専門化：ショットガン",
                 "spec_smgs": "専門化：SMG",
                 "spec_heavy-weapons": "専門化：重火器",
                 "spec_thrown-weapons": "専門化：投擲武器",
@@ -1397,6 +1431,7 @@
             "GENERATE": "生成",
             "GENERATING": "生成中...",
             "SUCCESS": "ランナー {count} 体を生成しました",
+            "ERROR": "ランナーの生成中にエラーが発生しました",
             "POWER_LEVEL": "パワーレベル",
             "ARCHETYPE": "アーキタイプ",
             "METATYPE": "メタタイプ",
@@ -1405,7 +1440,6 @@
             "RANDOM": "ランダム",
             "MALE": "男性",
             "FEMALE": "女性",
-            "ERROR": "ランナーの生成中にエラーが発生しました",
             "INVALID_SELECTION": "アーキタイプまたはメタタイプが不正です",
             "FOLDER": "生成済み"
         },

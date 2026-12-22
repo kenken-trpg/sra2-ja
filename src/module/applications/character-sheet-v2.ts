@@ -2,6 +2,7 @@ import { CharacterSheet } from './character-sheet.js';
 import * as SheetHelpers from '../helpers/sheet-helpers.js';
 import * as ItemSearch from '../helpers/item-search.js';
 import { DELAYS } from '../config/constants.js';
+import { SYSTEM } from '../config/system.js';
 import { debounceSearchInput, handleSearchFocus, handleSearchBlur } from '../helpers/search-utils.js';
 
 /**
@@ -42,6 +43,14 @@ export class CharacterSheetV2 extends CharacterSheet {
 
     // Add advanced mode flag to context
     context.advancedMode = this._advancedMode;
+
+    // Add NPC mode flag to context (persisted per-actor via flag)
+    context.npcMode = (this.actor as any).getFlag(SYSTEM.id, 'npcMode') ?? false;
+
+    const src: string = this.actor.prototypeToken.texture.src ?? "";
+    if (src != "") {
+      context.tokenInfo = { src, isVideo: foundry.helpers.media.VideoHelper.hasVideoExtension(src) };
+    }
 
     return context;
   }
@@ -115,6 +124,11 @@ export class CharacterSheetV2 extends CharacterSheet {
     // Handle toggle advanced mode
     el.querySelectorAll<HTMLElement>('[data-action="toggle-advanced-mode"]').forEach(elem => {
       elem.addEventListener('click', this._onToggleAdvancedMode.bind(this));
+    });
+
+    // Handle toggle NPC mode (success threshold instead of dice roll)
+    el.querySelectorAll<HTMLElement>('[data-action="toggle-npc-mode"]').forEach(elem => {
+      elem.addEventListener('click', this._onToggleNpcMode.bind(this));
     });
 
     // Handle skill rating changes in advanced mode
@@ -201,6 +215,18 @@ export class CharacterSheetV2 extends CharacterSheet {
   private _onToggleAdvancedMode(event: Event): void {
     event.preventDefault();
     this._advancedMode = !this._advancedMode;
+    this.render(false);
+  }
+
+  /**
+   * Toggle "NPC mode": when active, rolls made from this sheet use the
+   * NPC success threshold (dicePool / 3 + 1 + RR) instead of rolling dice.
+   * Persisted on the actor via a flag so it survives reopening the sheet.
+   */
+  private async _onToggleNpcMode(event: Event): Promise<void> {
+    event.preventDefault();
+    const current = (this.actor as any).getFlag(SYSTEM.id, 'npcMode') ?? false;
+    await (this.actor as any).setFlag(SYSTEM.id, 'npcMode', !current);
     this.render(false);
   }
 
@@ -405,9 +431,9 @@ export class CharacterSheetV2 extends CharacterSheet {
               <span class="result-pack">${result.source}</span>
             </div>
             ${result.alreadyExists
-              ? `<span class="already-exists-label">${game.i18n!.localize('SRA2.SEARCH.ALREADY_ON_SHEET')}</span>`
-              : `<button type="button" class="add-item-btn" data-uuid="${result.uuid}">${buttonText}</button>`
-            }
+            ? `<span class="already-exists-label">${game.i18n!.localize('SRA2.SEARCH.ALREADY_ON_SHEET')}</span>`
+            : `<button type="button" class="add-item-btn" data-uuid="${result.uuid}">${buttonText}</button>`
+          }
           </div>
         `;
       }

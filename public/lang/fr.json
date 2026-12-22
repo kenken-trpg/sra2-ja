@@ -14,6 +14,17 @@
         }
     },
     "SRA2": {
+        "VISION": {
+            "TITLE": "Vision",
+            "THERMOGRAPHIC": "Vision thermographique",
+            "THERMOGRAPHIC_HINT": "Sur une scène avec vision des tokens, le personnage voit dans le noir la signature thermique des êtres vivants, des véhicules et des drones qui sont dans sa ligne de vue.",
+            "LOW_LIGHT": "Vision nocturne",
+            "LOW_LIGHT_HINT": "Sur une scène avec vision des tokens, le personnage voit sans couleurs ce qui est dans le noir, tant que la scène n'est pas dans l'obscurité totale (niveau d'obscurité inférieur à 1)."
+        },
+        "ASTRAL": {
+            "FORM": "forme astrale",
+            "FORM_SYNC_ERROR": "Impossible de créer ou de supprimer le token de la forme astrale"
+        },
         "SHEET": {
             "CHARACTER": "Détaillée",
             "CHARACTER_V2": "En run",
@@ -37,7 +48,10 @@
                 "LABEL": "État astral",
                 "PHYSICAL": "Physique",
                 "PERCEPTION": "Perception astrale",
-                "PROJECTION": "Projection astrale"
+                "PROJECTION": "Projection astrale",
+                "DUAL": "Nature duale",
+                "MATERIALIZED": "Matérialisé",
+                "ASTRAL": "Forme astrale"
             },
             "SECTION": {
                 "IDENTITY": "Identité",
@@ -806,6 +820,11 @@
                 "SECTION_TITLE": "Capacités Éveillées",
                 "ASTRAL_PERCEPTION": "Perception astrale",
                 "ASTRAL_PROJECTION": "Projection astrale",
+                "ASTRAL_TITLE": "Plan astral",
+                "DUAL_NATURE": "Nature duale",
+                "DUAL_NATURE_HINT": "Présent en permanence sur les deux plans : perçoit l'astral sans avoir à l'activer.",
+                "ASTRAL_BEING": "Être astral (esprit, élémentaire)",
+                "ASTRAL_BEING_HINT": "Peut quitter le plan physique pour sa forme astrale (invisible sans perception astrale, traverse les murs), puis se matérialiser.",
                 "SORCERY": "Sorcellerie",
                 "CONJURATION": "Conjuration",
                 "ADEPT": "Adepte",
@@ -1117,6 +1136,14 @@
                 "BALANCED": "Anarchy (équilibré)",
                 "SR6": "Shadowrun 6",
                 "SR5": "Shadowrun 5"
+            },
+            "AURA_ESSENCE": {
+                "TITLE": "Auras : montrer la perte d'Essence (règle maison)",
+                "DESC": "Sur le plan astral, l'aura d'un être s'assombrit et se couvre de taches noires dès que son Essence passe sous 6. Selon les règles, l'Essence ne se lit qu'avec un test d'observation astrale : laissez décoché pour les suivre."
+            },
+            "THERMOGRAPHIC_SCENERY": {
+                "TITLE": "Vision thermographique : voir le décor dans le noir",
+                "DESC": "Un personnage doté de la vision thermographique distingue le décor plongé dans le noir, en teintes froides et sombres, aussi loin que porte sa ligne de vue. Décochez pour qu'il n'y voie que les signatures thermiques (êtres vivants, véhicules, drones)."
             }
         },
         "ANARCHY_COUNTER": {
@@ -1179,6 +1206,13 @@
             "RANGE_NONE": "Aucun",
             "AOE_ZONE": "Zone d'effet (3m/zone)",
             "AOE_THRESHOLD_BONUS": "au seuil de défense",
+            "REROLL": "Relancer",
+            "CANNOT_REROLL": "Ce jet n'a pas lancé de dés (mode PNJ), impossible de le relancer",
+            "CANNOT_REROLL_TWICE": "Ce jet est déjà le résultat d'une relance, il ne peut pas être relancé une seconde fois",
+            "REROLL_NOT_ALLOWED": "Seul l'auteur de ce jet ou un MJ peut le relancer",
+            "REROLL_NO_ACTOR": "Impossible de retrouver l'acteur pour relancer ce jet",
+            "SUPERSEDED_BY_REROLL": "Ce résultat a été remplacé par une relance",
+            "REROLLED_BANNER": "Ce jet a été relancé — voir le nouveau résultat ci-dessous",
             "AOE_NONE": "Pas de zone",
             "RISK_REDUCTION": "Réduction de risque",
             "RR": "RR",
@@ -1218,7 +1252,8 @@
             "EDIT": "Éditer",
             "DELETE": "Supprimer",
             "LEVEL": "Niveau :",
-            "ADVANCED_MODE": "Mode Avancé"
+            "ADVANCED_MODE": "Mode Avancé",
+            "NPC_MODE": "Mode PNJ (seuil de réussite au lieu du jet de dés)"
         },
         "RR": {
             "PHANTOM_TOOLTIP": "RR disponible sans compétence - jet sur attribut",
@@ -1279,7 +1314,6 @@
                 "spec_defense": "Spé : Défense",
                 "spec_pistols": "Spé : Pistolets",
                 "spec_rifles": "Spé : Fusils",
-                "spec_shotguns": "Spé : Shotguns",
                 "spec_smgs": "Spé : Mitraillettes",
                 "spec_heavy-weapons": "Spé : Armes lourdes",
                 "spec_thrown-weapons": "Spé : Armes de jet",
@@ -1397,6 +1431,7 @@
             "GENERATE": "Générer",
             "GENERATING": "Génération en cours...",
             "SUCCESS": "{count} Runner(s) généré(s) avec succès",
+            "ERROR": "Erreur lors de la génération du PNJ",
             "POWER_LEVEL": "Niveau de puissance",
             "ARCHETYPE": "Archétype",
             "METATYPE": "Métatype",

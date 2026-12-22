@@ -1,16 +1,15 @@
 {
   "folder": "kKwx2vcWEEbV2AEx",
-  "name": "Spec: Shotguns",
+  "name": "Spez: Pistolen",
   "type": "specialization",
-  "_id": "F4TjEFjge33f8cbV",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "linkedSkill": "ranged-weapons",
-    "linkedAttribute": "agility",
     "description": "",
+    "linkedAttribute": "agility",
     "bookmarked": false,
     "reference": "",
-    "slug": "spec_shotguns"
+    "slug": "spec_pistols"
   },
   "effects": [],
   "flags": {},
@@ -25,10 +24,11 @@
     "modifiedTime": 1766095445994,
     "lastModifiedBy": "F3lXq8iBrCRfMlEL"
   },
+  "_id": "UQbEYQJUzSp4HobV",
   "sort": 0,
   "ownership": {
     "default": 0,
     "F3lXq8iBrCRfMlEL": 3
   },
-  "_key": "!items!F4TjEFjge33f8cbV"
+  "_key": "!items!UQbEYQJUzSp4HobV"
 }
