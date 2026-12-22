@@ -150,7 +150,7 @@ function generateName(
   lastName: string;
   streetName: string;
 } {
-  const origins = Object.keys(FIRST_NAMES.male);
+  const origins = Object.keys(FIRST_NAMES.male!);
   const origin1 = pickOne(origins);
   // 50% chance of mixed heritage for last name
   const origin2 = Math.random() < 0.5 ? origin1 : pickOne(origins);
@@ -161,13 +161,13 @@ function generateName(
     FIRST_NAMES[genderKey][origin1] ?? FIRST_NAMES.male[origin1] ?? FIRST_NAMES.male.anglo;
   const lastNamePool = LAST_NAMES[origin2] ?? LAST_NAMES.anglo;
 
-  const firstName = pickOne(firstNamePool);
-  const lastName = pickOne(lastNamePool);
+  const firstName = pickOne(firstNamePool!);
+  const lastName = pickOne(lastNamePool!);
 
   // Street name from theme, with 20% chance of picking from 'general' instead
   const themePool = STREET_NAMES[streetNameTheme] ?? STREET_NAMES.general;
   const streetPool = Math.random() < 0.2 ? STREET_NAMES.general : themePool;
-  const streetName = pickOne(streetPool);
+  const streetName = pickOne(streetPool!);
 
   return {
     displayName: `${streetName} (${firstName} ${lastName})`,
@@ -221,14 +221,15 @@ function distributeAttributes(
     for (const [i, attr] of priority.entries()) {
       if (remaining <= 0) break;
       const max = maxes[attr];
-      if (attrs[attr] >= max) continue;
+      const current = attrs[attr]!;
+      if (current >= max) continue;
 
       const share = Math.max(
         1,
         Math.round(((weights[i] ?? 1) / totalWeight) * remaining),
       );
-      const canAdd = Math.min(share, max - attrs[attr], remaining);
-      attrs[attr] += canAdd;
+      const canAdd = Math.min(share, max - current, remaining);
+      attrs[attr] = current + canAdd;
       remaining -= canAdd;
     }
   }
@@ -237,7 +238,7 @@ function distributeAttributes(
   for (const attr of priority) {
     if (Math.random() < 0.3) {
       const delta = Math.random() < 0.5 ? 1 : -1;
-      const newVal = attrs[attr] + delta;
+      const newVal = attrs[attr]! + delta;
       if (newVal >= 2 && newVal <= maxes[attr]) {
         attrs[attr] = newVal;
       }
@@ -477,10 +478,10 @@ function generateFeats(
       : archetype.primarySkills["close-combat"]
         ? AWAKENED_TEMPLATES[3]
         : AWAKENED_TEMPLATES[0];
-    addFeat(awakenedType);
+    addFeat(awakenedType!);
   }
   if (archetype.isEmerged) {
-    addFeat(EMERGED_TEMPLATES[0]);
+    addFeat(EMERGED_TEMPLATES[0]!);
   }
 
   // 2. Cyberware (non-magic archetypes)
@@ -879,7 +880,7 @@ function generateImagePrompt(
 let compendiumCache: Record<string, any[]> = {};
 
 /** Get the active language ('fr' or 'en') */
-function getLang(): 'fr' | 'en' {
+export function getLang(): 'fr' | 'en' {
   return (game.i18n?.lang === 'fr') ? 'fr' : 'en';
 }
 
@@ -997,6 +998,9 @@ function buildMetatypeItem(
       maxLogic: metatype.maxes.logic,
       maxCharisma: metatype.maxes.charisma,
       anarchyBonus: metatype.anarchyBonus,
+      // Same visions as the metatypes of the packs, which the release leaves out
+      thermographicVision: ['troll', 'dwarf'].includes(metatypeKey),
+      lowLightVision: ['elf', 'ork'].includes(metatypeKey),
       reference: "",
     },
     effects: [],
@@ -1292,7 +1296,7 @@ async function generateSingleNPC(options: NPCGeneratorOptions): Promise<void> {
 
   const archetype = ARCHETYPES[archetypeKey];
   const metatype = METATYPES[metatypeKey];
-  const powerLevel = POWER_LEVELS[options.powerLevel] ?? POWER_LEVELS.runner;
+  const powerLevel = POWER_LEVELS[options.powerLevel] ?? POWER_LEVELS.runner!;
 
   if (!archetype || !metatype) {
     ui.notifications?.error(game.i18n!.localize('SRA2.NPC_GENERATOR.INVALID_SELECTION'));
@@ -1444,7 +1448,7 @@ async function generateSingleNPC(options: NPCGeneratorOptions): Promise<void> {
     // Find attributes below max, excluding those that would exceed maxedAttributes limit
     const canAddNewMax = currentMaxed + attrUpgrades < powerLevel.maxedAttributes;
     const upgradeable = archetype.primaryAttributes.filter((attr) => {
-      const current = attrResult.attributes[attr];
+      const current = attrResult.attributes[attr]!;
       const max = metatype.maxes[attr];
       if (current >= max) return false;
       // If upgrading would reach max and we can't add a new maxed attribute, skip

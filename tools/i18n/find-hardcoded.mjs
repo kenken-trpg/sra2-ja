@@ -57,7 +57,7 @@ const definedKeys = new Set(
  */
 const isIdentifier = (text) =>
   definedKeys.has(text) ||
-  /^[A-Z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/.test(text) ||
+  /^[A-Z][A-Za-z0-9_]*(\.([A-Za-z0-9_]+|\$\{[^}]+\}))+$/.test(text) ||
   /^[A-Z][A-Z0-9_]*$/.test(text);
 
 // Calls whose first string argument is shown to the user.

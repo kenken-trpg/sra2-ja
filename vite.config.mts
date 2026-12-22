@@ -16,11 +16,6 @@ const config: ViteUserConfig = {
             },
         }
     },
-    test: {
-        setupFiles: ['./vitest.setup.ts'],
-        globals: true,
-        environment: 'jsdom',
-    },
     build: {
         outDir: 'dist',
         emptyOutDir: true,

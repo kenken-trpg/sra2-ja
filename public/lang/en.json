@@ -14,6 +14,17 @@
         }
     },
     "SRA2": {
+        "VISION": {
+            "TITLE": "Vision",
+            "THERMOGRAPHIC": "Thermographic vision",
+            "THERMOGRAPHIC_HINT": "On a scene with token vision, the character sees in the dark the heat signature of the living beings, vehicles and drones in its line of sight.",
+            "LOW_LIGHT": "Low-light vision",
+            "LOW_LIGHT_HINT": "On a scene with token vision, the character sees what is in the dark, without colours, as long as the scene is not in total darkness (darkness level below 1)."
+        },
+        "ASTRAL": {
+            "FORM": "astral form",
+            "FORM_SYNC_ERROR": "Could not create or remove the astral form token"
+        },
         "SHEET": {
             "CHARACTER": "Detailed",
             "CHARACTER_V2": "In Run",
@@ -37,7 +48,10 @@
                 "LABEL": "Astral State",
                 "PHYSICAL": "Physical",
                 "PERCEPTION": "Astral Perception",
-                "PROJECTION": "Astral Projection"
+                "PROJECTION": "Astral Projection",
+                "DUAL": "Dual Nature",
+                "MATERIALIZED": "Materialized",
+                "ASTRAL": "Astral Form"
             },
             "SECTION": {
                 "IDENTITY": "Identity",
@@ -939,6 +953,11 @@
                 "SECTION_TITLE": "Awakened Abilities",
                 "ASTRAL_PERCEPTION": "Astral Perception",
                 "ASTRAL_PROJECTION": "Astral Projection",
+                "ASTRAL_TITLE": "Astral plane",
+                "DUAL_NATURE": "Dual nature",
+                "DUAL_NATURE_HINT": "Always present on both planes: perceives the astral plane without having to switch it on.",
+                "ASTRAL_BEING": "Astral being (spirit, elemental)",
+                "ASTRAL_BEING_HINT": "Can leave the physical plane for its astral form (invisible without astral perception, moves through walls), then materialize.",
                 "SORCERY": "Sorcery",
                 "CONJURATION": "Conjuration",
                 "ADEPT": "Adept",
@@ -1117,6 +1136,14 @@
                 "BALANCED": "Anarchy (balanced)",
                 "SR6": "Shadowrun 6",
                 "SR5": "Shadowrun 5"
+            },
+            "AURA_ESSENCE": {
+                "TITLE": "Auras: show the loss of Essence (house rule)",
+                "DESC": "On the astral plane, a being's aura darkens and gets covered in dark blotches as soon as its Essence drops below 6. By the rules, Essence can only be read with an astral observation test: leave unchecked to follow them."
+            },
+            "THERMOGRAPHIC_SCENERY": {
+                "TITLE": "Thermographic vision: see the scenery in the dark",
+                "DESC": "A character with thermographic vision makes out the scenery in the dark, in cold, dim tones, as far as its line of sight goes. Uncheck to let it see heat signatures only (living beings, vehicles, drones)."
             }
         },
         "ANARCHY_COUNTER": {
@@ -1179,6 +1206,13 @@
             "RANGE_NONE": "None",
             "AOE_ZONE": "Area of Effect (3m/zone)",
             "AOE_THRESHOLD_BONUS": "to defense threshold",
+            "REROLL": "Reroll",
+            "CANNOT_REROLL": "This roll never rolled any dice (NPC mode), it can't be rerolled",
+            "CANNOT_REROLL_TWICE": "This roll is already the result of a reroll, it cannot be rerolled again",
+            "REROLL_NOT_ALLOWED": "Only the author of this roll or a GM can reroll it",
+            "REROLL_NO_ACTOR": "Could not find the actor to reroll this roll",
+            "SUPERSEDED_BY_REROLL": "This result was superseded by a reroll",
+            "REROLLED_BANNER": "This roll was rerolled — see the new result below",
             "AOE_NONE": "No area",
             "RISK_REDUCTION": "Risk Reduction",
             "RR": "RR",
@@ -1218,7 +1252,8 @@
             "EDIT": "Edit",
             "DELETE": "Delete",
             "LEVEL": "Level:",
-            "ADVANCED_MODE": "Advanced Mode"
+            "ADVANCED_MODE": "Advanced Mode",
+            "NPC_MODE": "NPC Mode (success threshold instead of dice roll)"
         },
         "RR": {
             "PHANTOM_TOOLTIP": "RR available without skill - rolls on attribute",
@@ -1279,7 +1314,6 @@
                 "spec_defense": "Spec: Defense",
                 "spec_pistols": "Spec: Pistols",
                 "spec_rifles": "Spec: Rifles",
-                "spec_shotguns": "Spec: Shotguns",
                 "spec_smgs": "Spec: SMGs",
                 "spec_heavy-weapons": "Spec: Heavy Weapons",
                 "spec_thrown-weapons": "Spec: Thrown Weapons",
@@ -1397,6 +1431,7 @@
             "GENERATE": "Generate",
             "GENERATING": "Generating...",
             "SUCCESS": "{count} Runner(s) generated successfully",
+            "ERROR": "An error occurred while generating the Runner",
             "POWER_LEVEL": "Power Level",
             "ARCHETYPE": "Archetype",
             "METATYPE": "Metatype",

@@ -51,7 +51,8 @@ describe('Japanese label layout budget', () => {
     // If the CSS or templates move, the analysis must not pass by finding
     // nothing at all.
     expect(report.sites).toBeGreaterThan(800);
-    expect(report.constrained).toBeGreaterThan(0);
+    // `constrained` is 0 since upstream v14.4.0 dropped the last fixed-width
+    // box around a label (.thresholds-section), so it is not asserted here.
     expect(report.nowrapGrowth.length).toBeGreaterThan(0);
   });
 

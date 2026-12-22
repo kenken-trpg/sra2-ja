@@ -44,8 +44,8 @@ describe('system.json', () => {
   });
 
   describe('languages', () => {
-    it('declares en, fr and ja', () => {
-      expect(manifest.languages.map((l: { lang: string }) => l.lang).sort()).toEqual(['en', 'fr', 'ja']);
+    it('declares de, en, fr and ja', () => {
+      expect(manifest.languages.map((l: { lang: string }) => l.lang).sort()).toEqual(['de', 'en', 'fr', 'ja']);
     });
 
     it('names Japanese so it is selectable in the Foundry language list', () => {
@@ -53,7 +53,7 @@ describe('system.json', () => {
       expect(ja.name).toBe('日本語');
     });
 
-    it.each(['en', 'fr', 'ja'])('ships %s at its declared path as valid JSON', (lang) => {
+    it.each(['de', 'en', 'fr', 'ja'])('ships %s at its declared path as valid JSON', (lang) => {
       const entry = manifest.languages.find((l: { lang: string }) => l.lang === lang);
       const file = path.join(PUBLIC, entry.path);
       expect(fs.existsSync(file), entry.path).toBe(true);

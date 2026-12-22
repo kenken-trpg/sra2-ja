@@ -554,7 +554,6 @@ export const SPEC_DEFINITIONS: Record<string, { nameFr: string; nameEn: string; 
   'spec_defense':             { nameFr: 'Spé : Défense', nameEn: 'Spec: Defense',               linkedSkill: 'close-combat',  linkedAttribute: 'agility' },
   'spec_pistols':             { nameFr: 'Spé : Pistolets', nameEn: 'Spec: Pistols',             linkedSkill: 'ranged-weapons', linkedAttribute: 'agility' },
   'spec_rifles':              { nameFr: 'Spé : Fusils', nameEn: 'Spec: Rifles',                linkedSkill: 'ranged-weapons', linkedAttribute: 'agility' },
-  'spec_shotguns':            { nameFr: 'Spé : Shotguns', nameEn: 'Spec: Shotguns',              linkedSkill: 'ranged-weapons', linkedAttribute: 'agility' },
   'spec_smgs':                { nameFr: 'Spé : Mitraillettes', nameEn: 'Spec: SMGs',         linkedSkill: 'ranged-weapons', linkedAttribute: 'agility' },
   'spec_heavy-weapons':       { nameFr: 'Spé : Armes lourdes', nameEn: 'Spec: Heavy Weapons',         linkedSkill: 'ranged-weapons', linkedAttribute: 'agility' },
   'spec_thrown-weapons':      { nameFr: 'Spé : Armes de jet', nameEn: 'Spec: Thrown Weapons',          linkedSkill: 'ranged-weapons', linkedAttribute: 'agility' },
