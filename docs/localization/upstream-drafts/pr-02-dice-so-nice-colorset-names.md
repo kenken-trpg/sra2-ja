@@ -4,8 +4,9 @@
 - 状態: 未投稿
 - 本フォークとの違い: なし。`src/module/helpers/dice-so-nice.ts` の修正と
   `SRA2.DICE_SO_NICE.*` をそのまま持ち込める（`ja.json` 分だけ除く）。
-- 変更ファイル: `src/module/helpers/dice-so-nice.ts`、`public/lang/en.json`、`public/lang/fr.json`
-- 仏語の新規文言は仮。
+- 変更ファイル: `src/module/helpers/dice-so-nice.ts`、`public/lang/{en,fr,de}.json`
+- 確認: `cfa0009`（v14.6.0）で未修正。該当コードと行番号は v14.3.3 から変化なし。
+- v14.4.0 で `de.json` が増えたので、独語の値も足した。仏語・独語の新規文言は仮。
 - `## Testing` は上流から切ったブランチで実際に確かめてからチェックを付ける（未実施）。
 
 ---
@@ -21,7 +22,7 @@ dice3d.addColorset({ name: SRA2_NORMAL_COLORSET, description: 'SRA2 - Normal dic
 dice3d.addColorset({ name: SRA2_RISK_COLORSET,   description: 'SRA2 - Risk dice',   … });
 ```
 
-Dice So Nice shows `description` in its colorset picker, so these are visible strings, and they stay in English in a French client.
+Dice So Nice shows `description` in its colorset picker, so these are visible strings, and they stay in English in a French or German client.
 
 ## Fix
 
@@ -33,13 +34,14 @@ Two new keys, read with `game.i18n.localize()` in `registerDiceSoNice()`:
 
 `registerDiceSoNice()` runs from the `diceSoNiceReady` hook, which fires after i18n is initialized, so resolving the strings at registration time is safe.
 
-**The English values are the current strings, so English is unchanged.** The French values are my own, please check them:
+**The English values are the current strings, so English is unchanged.** The French and German values are my own, please check them:
 
 ```json
 "DICE_SO_NICE": { "NORMAL": "SRA2 - Dés normaux", "RISK": "SRA2 - Dés de risque" }
+"DICE_SO_NICE": { "NORMAL": "SRA2 - Normale Würfel", "RISK": "SRA2 - Risikowürfel" }
 ```
 
 ## Testing
 
-- [ ] With Dice So Nice enabled, the colorset picker shows the names in the client language (en / fr).
+- [ ] With Dice So Nice enabled, the colorset picker shows the names in the client language (en / fr / de).
 - [ ] `npm test` passes.

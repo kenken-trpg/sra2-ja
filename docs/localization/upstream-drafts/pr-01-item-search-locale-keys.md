@@ -6,8 +6,9 @@
   - 本フォークは `item-search.ts` を `src/module/helpers/` へ移したが、上流向けには
     **移動しない**（差分が大きくなり、テスト 5 本の `vi.mock` パスも変わる）。
   - キーは本フォークと同じ `SRA2.ITEM_SEARCH.*`（en / fr の値も同じ）。
-- 変更ファイル: `item-search.ts`、`public/lang/en.json`、`public/lang/fr.json`
-- 仏語の新規文言は仮。PR 本文で確認を依頼している。
+- 変更ファイル: `item-search.ts`、`public/lang/{en,fr,de}.json`
+- 確認: `cfa0009`（v14.6.0）で未修正。該当コードと行番号は v14.3.3 から変化なし。
+- v14.4.0 で `de.json` が増えたので、独語の値も足した。仏語・独語の新規文言は仮。PR 本文で確認を依頼している。
 - `## Testing` は上流から切ったブランチで実際に確かめてからチェックを付ける（未実施）。
 
 ---
@@ -18,7 +19,7 @@
 
 The item search on the character sheet shows raw locale keys instead of text. For example, the add button on every search result reads `SRA2.SKILLS.ADD`.
 
-`item-search.ts` uses five keys that exist in neither `en.json` nor `fr.json`:
+`item-search.ts` uses five keys that do not exist in `en.json`, `fr.json` or `de.json`:
 
 | Key | Where |
 | --- | --- |
@@ -48,7 +49,7 @@ The search is not limited to skills (it adds feats, specializations and so on), 
 
 A related one-liner: the "already on this character" label at `:286` uses `SRA2.SKILLS.ALREADY_EXISTS` with `localize()`, but the string has a `{name}` placeholder, so the result list shows `{name} is already on this character` literally. It now uses `format()` with the result's name and the same `ITEM_SEARCH.ALREADY_EXISTS` key as the notification.
 
-**The French values are my own, please check them:**
+**The French and German values are my own, please check them:**
 
 ```json
 "ITEM_SEARCH": {
@@ -60,7 +61,17 @@ A related one-liner: the "already on this character" label at `:286` uses `SRA2.
 }
 ```
 
+```json
+"ITEM_SEARCH": {
+    "ADD": "Hinzufügen",
+    "ITEM_NOT_FOUND": "Gegenstand nicht gefunden",
+    "ALREADY_EXISTS": "{name} ist bereits auf diesem Charakter",
+    "ADDED": "{name} wurde hinzugefügt",
+    "ERROR_ADDING": "Der Gegenstand konnte nicht hinzugefügt werden"
+}
+```
+
 ## Testing
 
-- [ ] `npm run build`, then searched for an item on a character sheet: the button reads *Add* / *Ajouter*, and adding, re-adding and a failed lookup each show a translated notification.
+- [ ] `npm run build`, then searched for an item on a character sheet: the button reads *Add* / *Ajouter* / *Hinzufügen*, and adding, re-adding and a failed lookup each show a translated notification.
 - [ ] `npm test` passes.

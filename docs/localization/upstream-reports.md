@@ -11,7 +11,7 @@
 人間が内容を確認してから投稿する。
 
 確認は上流の素の木（`git archive upstream/master`）に対して行った。
-`master` = `be3672c` / `v14.3.3` 時点。
+`master` = `cfa0009` / `v14.6.0` 時点（2026-12-22 に見直し。直っていた項目は無い）。
 
 §5〜§7 と §12〜§14 は、**フランス語版基本ルールブックの用語と突き合わせて**
 裏付けを取っている。方法と境界（原文を repo に残さないこと）は
@@ -36,14 +36,15 @@
 | 15 | NPC の格納フォルダ名 `Generated` が名前で検索されている | 翻訳するとフォルダが分裂する | 軽微（本フォークで修正） |
 | 16 | 生成チャットの能力値略号が全言語でフランス語（`FOR` / `VOL`） | 英語環境で略号だけ仏語 | Bug（本フォークで修正） |
 | 17 | 生成チャットの `Armes :` が全言語でフランス語 | 同上 | Bug（本フォークで修正） |
-| 18 | 生成チャットの武器・サイバーウェア名がテンプレートのフランス語名 | 英語環境でも装備名が仏語 | Bug（本フォークで修正） |
+| 18 | 生成チャットの武器・サイバーウェア名と技能名がフランス語 | 英語環境でも装備名・技能名が仏語 | Bug（本フォークで修正） |
+| 19 | 参照されないビルド済みチャンク 4 組が追跡されている | 実害なし（不要なファイル） | 軽微 |
 
 ---
 
 ## 1. ロケールキー 5 件が全言語で未定義
 
-リポジトリ直下の `item-search.ts` が参照する次の 5 キーは `en.json` / `fr.json` の
-どちらにも存在しない。Foundry は未定義キーをキー文字列のまま返すので、
+リポジトリ直下の `item-search.ts` が参照する次の 5 キーは `en.json` / `fr.json` / `de.json` の
+どれにも存在しない。Foundry は未定義キーをキー文字列のまま返すので、
 エラーにはならず **UI にそのまま出る**。
 
 | キー | 出る場所 |
@@ -112,28 +113,28 @@
 
 | 行 | `name` | `nameEn` | 判断 |
 | --- | --- | --- | --- |
-| 1131 | `Lame monofilament Whisper`（刃） | `Whisper Monofilament Whip`（鞭） | 説明文が `Fouet`（鞭）なので**仏名が誤り** |
-| 1338 | `Grenades fumigènes Meridian Haze`（発煙） | `Meridian Haze Gas Grenades`（ガス） | `weaponType: 'gas-grenades'`、説明文も催涙ガス → **仏名が誤り** |
-| 2368 | `Blouson de moto SteetHide` | `StreetHide Biker Jacket` | **`SteetHide` は綴り誤り** |
-| 2655 | `Proxénète : Velvet`（ポン引き） | `Fixer: Velvet`（フィクサー） | **職業が別物。どちらが意図か不明** |
+| 1130 | `Lame monofilament Whisper`（刃） | `Whisper Monofilament Whip`（鞭） | 説明文が `Fouet`（鞭）なので**仏名が誤り** |
+| 1337 | `Grenades fumigènes Meridian Haze`（発煙） | `Meridian Haze Gas Grenades`（ガス） | `weaponType: 'gas-grenades'`、説明文も催涙ガス → **仏名が誤り** |
+| 2367 | `Blouson de moto SteetHide` | `StreetHide Biker Jacket` | **`SteetHide` は綴り誤り** |
+| 2654 | `Proxénète : Velvet`（ポン引き） | `Fixer: Velvet`（フィクサー） | **職業が別物。どちらが意図か不明** |
 
-1338 は、同じテーブルの 2096 行に本物の発煙手榴弾
+1337 は、同じテーブルの 2095 行に本物の発煙手榴弾
 （`Grenades fumigènes HazeCloud` / `HazeCloud Smoke Grenades`、仏英一致）が
 別に存在するため、紛らわしさが実際の問題になる。
 
-2655 だけは外から判断できない。説明文（「個人的なサービスと内密な情報の仲介」）と
+2654 だけは外から判断できない。説明文（「個人的なサービスと内密な情報の仲介」）と
 `spec_criminal` の RR はどちらの職業にも当てはまる。
 
 ### 原書での裏付け
 
 | 行 | 原書の語 | 結論 |
 | --- | --- | --- |
-| 1131 | **`Fouet monofilament`**（鞭）。`Lame monofilament` は原書に存在しない | 仏名が誤り。英名が正しい |
-| 1338 | **`Grenades à gaz`**。原書は発煙手榴弾とガス手榴弾を別物として扱い、`fr.json` の `GAS_GRENADES` も `Grenades à gaz*` になっている | 仏名が誤り。英名が正しい |
-| 2368 | 製品名なので原書には現れない | 綴り誤りの判定は変わらず |
-| 2655 | **どちらの語も原書に無い。**フィクサー相当のコネ・アトウトは `Intermédiaire` | 下記 |
+| 1130 | **`Fouet monofilament`**（鞭）。`Lame monofilament` は原書に存在しない | 仏名が誤り。英名が正しい |
+| 1337 | **`Grenades à gaz`**。原書は発煙手榴弾とガス手榴弾を別物として扱い、`fr.json` の `GAS_GRENADES` も `Grenades à gaz*` になっている | 仏名が誤り。英名が正しい |
+| 2367 | 製品名なので原書には現れない | 綴り誤りの判定は変わらず |
+| 2654 | **どちらの語も原書に無い。**フィクサー相当のコネ・アトウトは `Intermédiaire` | 下記 |
 
-2655 は、原書の語彙では `Fixer` も `Proxénète` も使われていない。ただし同じ
+2654 は、原書の語彙では `Fixer` も `Proxénète` も使われていない。ただし同じ
 テーブルに `Recruteur du milieu : Broker`（runner と雇い主を仲介する＝フィクサーの
 役割）が既にあり、`Proxénète` は他に埋まっていない枠に収まる。説明文も
 その読みと整合する。**仏名が意図で英名が誤りである可能性が高い**が、確証ではない
@@ -169,7 +170,7 @@
 
 ## 8. 登録されていないシート基底クラスが存在しないテンプレートを指す
 
-`src/module/applications/character-sheet.ts:22` の
+`src/module/applications/character-sheet.ts:23` の
 `template: 'systems/sra2/templates/actor-character-sheet.hbs'` が指すファイルは
 存在しない（あるのは `actor-character-sheet-v2.hbs`）。ただし
 `registerSheet` されているのは `CharacterSheetV2` だけで、そちらが `template` を
@@ -197,7 +198,7 @@ dice3d.addColorset({ name: SRA2_RISK_COLORSET,   description: 'SRA2 - Risk dice'
 
 ## 10. サイバーデッキ・プログラム表の `label` が未使用
 
-`src/module/helpers/npc-generator.ts:1457-1461` の表に `label` があるが、
+`src/module/helpers/npc-generator.ts:1446-1450` の表に `label` があるが、
 生成処理が読むのは `field` だけで `label` はどこからも参照されない。
 
 ```ts
@@ -352,3 +353,20 @@ const weaponNames = featResult.feats
 シートに出ているものと同一のアイテム）。英語環境では `nameEn`、日本語環境では
 `npc-generator-data-ja.ts` の訳が、シートとチャットの両方で同じように出る。
 サイバーウェア側の「先頭 2 語だけ表示する」短縮は上流のまま残している。
+
+生成チャットの上位技能（`:1919`）も `def?.nameFr` を直接使っているため、英語環境でも
+`Combat rapproché` などと出る。本フォークは `skillName()` で言語に合わせている。
+
+## 19. 参照されないビルド済みチャンクが追跡されている
+
+`public/` に、`index.mjs` を含むどのファイルからも参照されないチャンクが 4 組
+（`.map` を含めて 8 ファイル）残っている。再ビルドでハッシュが変わったときの取り残し。
+
+```
+public/complication-data-11hSTXbu.mjs
+public/complication-data-BXFhR2zh.mjs
+public/complication-data-CFOrR8b8.mjs
+public/gemini-image-UMVabYzt.mjs
+```
+
+本フォークには `complication-data-*` の 3 組が残っている（`gemini-image` は除去済み）。

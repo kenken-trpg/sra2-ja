@@ -5,6 +5,10 @@
 - **§7 は用語・公式表記に関わるため、投稿前に人間が文面を確認する。**
   誤りの指摘ではなく、表記を揃えるかどうかの質問として書いた。
   不要と判断したら §7 の節を削って §8 だけで出す。
+- 確認: `cfa0009`（v14.6.0）で §7 §8 とも変わっていないことを確認済み。
+- 上流の既存 Issue #126「ICE à la place de GLACE」（2026-07-19 クローズ）は**仏語 UI に
+  `ICE` が出ていた**件で、英語の表記を問う §7 とは別。混同されないよう本文で触れた。
+- ドイツ語版の公式用語は未確認なので、de については現状の事実だけを書いた。
 - §8 は本フォークでも直していない（実害がないため）。
 
 ---
@@ -15,13 +19,13 @@ Two small things, neither of them a bug in practice — just questions.
 
 ### `ICE` in the English strings
 
-`en.json` uses `ICE` / `ICEs` in about 20 values. The French side consistently uses *Glace*.
+`en.json` uses `ICE` / `ICEs` in about 20 values. The French side uses *Glace* (see #126), and the newer `de.json` uses `ICE` like the English. This is only about the English spelling, not about reopening #126.
 
 The core book's glossary defines *glace* as the abbreviation *CI* (*contre-mesures d'intrusion*) and gives *IC* as the English form, with *ice* as its colloquial form. So `ICE` isn't wrong — just the informal spelling. Do you want the English strings to follow the glossary (`IC`), or is `ICE` the intended choice? Either is fine; I only ask because translations that fall back to English inherit it.
 
 ### Unused template path
 
-`src/module/applications/character-sheet.ts:22` sets
+`src/module/applications/character-sheet.ts:23` sets
 
 ```ts
 template: 'systems/sra2/templates/actor-character-sheet.hbs',
