@@ -1,8 +1,8 @@
 # PR 02: Dice So Nice のカラーセット名を翻訳可能に
 
 - 元の項目: upstream-reports.md §9
-- 状態: 未投稿。実装済み（ローカルブランチ `fix/dice-so-nice-colorset-names`、`7548503`、
-  `cfa0009` = v14.6.0 から分岐、未プッシュ）
+- 状態: **投稿済み** [#157](https://github.com/VincentVk9373/sra2/pull/157)（2026-12-22）。`prfork` のブランチ
+  `fix/dice-so-nice-colorset-names`、`7548503`、`cfa0009` = v14.6.0 から分岐
 - 本フォークとの違い: なし。`src/module/helpers/dice-so-nice.ts` の修正と
   `SRA2.DICE_SO_NICE.*` をそのまま持ち込める（`ja.json` 分だけ除く）。
 - 変更ファイル: `src/module/helpers/dice-so-nice.ts`、`public/lang/{en,fr,de}.json`、
