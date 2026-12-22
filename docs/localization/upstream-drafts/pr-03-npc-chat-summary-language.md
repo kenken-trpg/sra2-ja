@@ -1,7 +1,8 @@
 # PR 03: NPC 生成チャットの言語
 
 - 元の項目: upstream-reports.md §16 §17 §18
-- 状態: 未投稿
+- 状態: 未投稿。実装済み（ローカルブランチ `fix/npc-chat-summary-language`、`ad9b23f`、
+  `cfa0009` = v14.6.0 から分岐、未プッシュ）。PR 01 / 02 のブランチとは衝突しない
 - 本フォークとの違い:
   - 本フォークのキーは `SRA2.NPC_GEN.CHAT.*`（フォークで新設した名前空間）。上流には
     `NPC_GEN` が無いので、既存の `SRA2.NPC_GENERATOR` の下に `CHAT` を置く。
@@ -13,10 +14,11 @@
   （本フォークは `skillName()` で対応済み。upstream-reports.md §18 にも追記）。
 - ドイツ語環境では生成器のデータが英語になる（`getLang()` は fr 以外を en とみなす）。
   ラベルだけ独語になり、装備名は英語のまま。本文にもそう書いた。独語の値は仮。
-- 変更ファイル: `src/module/helpers/npc-generator.ts`、`public/lang/{en,fr,de}.json`
+- 変更ファイル: `src/module/helpers/npc-generator.ts`、`public/lang/{en,fr,de}.json`、
+  新規 `src/module/__tests__/npc-chat-summary.test.ts`
 - 同じファイルを触る `#148` は 2026-11-24 にマージ済み（v14.4.0）。最新の `upstream/master`
   から切れば衝突しない。
-- `## Testing` は上流から切ったブランチで実際に確かめてからチェックを付ける（未実施）。
+- 残り: Foundry の画面での確認（`## Testing` の未チェックの項目）。
 
 ---
 
@@ -41,14 +43,14 @@ This is the chat-card counterpart of #148, which fixed the dialog. Four separate
 
 1. Read the abbreviations from `SRA2.ATTRIBUTES.*_SHORT`. `WILLPOWER_SHORT` already exists; this adds `STRENGTH_SHORT`, `AGILITY_SHORT`, `LOGIC_SHORT` and `CHARISMA_SHORT` next to it — en `STR` / `AGI` / `LOG` / `CHA`, fr `FOR` / `AGI` / `LOG` / `CHA`, de `STR` / `GES` / `LOG` / `CHA`, i.e. **French is unchanged**.
 2. Add `SRA2.NPC_GENERATOR.CHAT.{CHROME,WEAPONS,CASH}`: en `Chrome` / `Weapons` / `Cash`, fr `Chrome` / `Armes` / `Cash`, de `Chrome` / `Waffen` / `Cash`.
-3. Build the weapon and cyberware lists from `actor.items`, which at that point are the items just created by `createEmbeddedDocuments`, so the chat and the sheet show the same names. The existing "first two words" shortening for cyberware is kept as is.
+3. Build the weapon and cyberware lists from `actor.items`, which at that point are the items just created by `createEmbeddedDocuments`, so the chat and the sheet show the same names. The existing "first two words" shortening for cyberware is kept as is. It suits the French word order better than the English (`Cyberbras Meridian`, but `Meridian Mk.III`); I can show the full names instead if you prefer.
 4. Take each skill's name from the matching created item (same `system.slug`), falling back to the current `nameFr`.
 
-Nothing changes in French. In English, the summary becomes `STR 4 · AGI 5 · WIL 3 …`, `Weapons : …`, and the skill and gear names match the sheet. In German, the labels are translated, while generated gear keeps its English names, as on the sheet (the generator data only has French and English).
+In French, the labels, weapons and cyberware are unchanged; the skills now use the names on the sheet. In English, the summary becomes `STR 4 · AGI 5 · WIL 3 …`, `Weapons : …`, and the skill and gear names match the sheet. In German, the labels are translated, while skills and gear keep their English names, as on the sheet (outside French, the generator uses the English data and item pack).
 
 **The German values are my own, please check them**, in particular the abbreviations.
 
 ## Testing
 
-- [ ] Generated several NPCs in en, fr and de; the chat summary matches the sheet in each.
-- [ ] `npm test` passes.
+- [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `npc-chat-summary.test.ts` runs the generator for all nine archetypes in en, fr and de, checks the summary against the created items, and fails without the fix.
+- [ ] In Foundry, generated several NPCs in en, fr and de; the chat summary matches the sheet in each.
