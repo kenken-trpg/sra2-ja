@@ -19,11 +19,11 @@
 | --- | --- | --- | --- | --- |
 | [issue-01-data-inconsistencies.md](issue-01-data-inconsistencies.md) | Issue | §2 §5 §6 §12 §13 §14（§3 §4 は質問のみ） | なし（報告のみ） | 未投稿 |
 | [issue-02-ice-term-and-dead-template.md](issue-02-ice-term-and-dead-template.md) | Issue | §7 §8 | なし（相談） | 未投稿・**§7 は文面を人間が確認** |
-| [pr-01-item-search-locale-keys.md](pr-01-item-search-locale-keys.md) | PR | §1 | lang 3 + `item-search.ts` + テスト | 未投稿・実装済み（画面は未確認） |
-| [pr-02-dice-so-nice-colorset-names.md](pr-02-dice-so-nice-colorset-names.md) | PR | §9 | lang 3 + `dice-so-nice.ts` + テスト | 未投稿・実装済み（画面は未確認） |
-| [pr-03-npc-chat-summary-language.md](pr-03-npc-chat-summary-language.md) | PR | §16 §17 §18 | lang 3 + `npc-generator.ts` + テスト | 未投稿・実装済み（画面は未確認） |
-| [pr-04-generated-npc-folder.md](pr-04-generated-npc-folder.md) | PR | §15 | lang 3 + `npc-generator.ts` + 新規 helper + テスト | 未投稿・実装済み（画面は未確認） |
-| [pr-05-remove-tracked-artifacts.md](pr-05-remove-tracked-artifacts.md) | PR | §10 §11 §19 | 削除のみ（`packs.tgz` は残す） | 未投稿・実装済み（画面は未確認） |
+| [pr-01-item-search-locale-keys.md](pr-01-item-search-locale-keys.md) | PR | §1 | lang 3 + `item-search.ts` + テスト | 未投稿・実装済み・画面で確認済み |
+| [pr-02-dice-so-nice-colorset-names.md](pr-02-dice-so-nice-colorset-names.md) | PR | §9 | lang 3 + `dice-so-nice.ts` + テスト | 未投稿・実装済み・画面で確認済み |
+| [pr-03-npc-chat-summary-language.md](pr-03-npc-chat-summary-language.md) | PR | §16 §17 §18 | lang 3 + `npc-generator.ts` + テスト | 未投稿・実装済み・画面で確認済み |
+| [pr-04-generated-npc-folder.md](pr-04-generated-npc-folder.md) | PR | §15 | lang 3 + `npc-generator.ts` + 新規 helper + テスト | 未投稿・実装済み・画面で確認済み |
+| [pr-05-remove-tracked-artifacts.md](pr-05-remove-tracked-artifacts.md) | PR | §10 §11 §19 | 削除のみ（`packs.tgz` は残す） | 未投稿・実装済み・画面で確認済み |
 
 ## 出す順番の案
 

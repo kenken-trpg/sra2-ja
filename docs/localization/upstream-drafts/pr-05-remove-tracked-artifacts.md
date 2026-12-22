@@ -9,7 +9,7 @@
   消すかどうかは作者が決めることなので、本文で尋ねるだけにした。
 - 本フォークとの違い: 未使用チャンクのうち `complication-data-*` 3 組は本フォークにも残っている。
 - 投稿までに上流が再ビルドしていたら、未使用チャンクの名前を確かめ直す。
-- 残り: Foundry での起動確認（`## Testing` の未チェックの項目）。
+- Foundry 14.365 の画面で確認済み（2026-12-22、PR 01〜05 を合わせたビルド、新しいワールド）。
 
 ---
 
@@ -56,6 +56,6 @@ The ones in use, `complication-data-C1wnYYhS.mjs` and `npc-drone-data-D9VyEE6s.m
 - [x] `npm test`, `npm run typecheck` and `npm run build` pass.
 - [x] In a fresh clone, `pack:compendiums` builds the en, fr and de packs, all three open, and `git status` is clean afterwards.
 - [x] Generated 200 deckers with the same random seed before and after: the results are identical.
-- [ ] In Foundry, the complication suggestions and the rigger drones (the two lazily loaded chunks) still work.
+- [x] In Foundry 14.365, the complication suggestions and the rigger drones (the two lazily loaded chunks) still work.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

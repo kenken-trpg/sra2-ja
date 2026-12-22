@@ -12,7 +12,7 @@
 - **上流は今フォルダ名を翻訳していない**ので、今困るのは手で名前を変えたときだけ。
   差分の割に得るものが小さいため、出すのは最後でよい。上流が不要と言えば取り下げる。
 - 仏語・独語のフォルダ名は仮。PR 本文で確認を依頼している。
-- 残り: Foundry での確認（`## Testing` の未チェックの項目）。
+- Foundry 14.365 の画面で確認済み（2026-12-22、PR 01〜05 を合わせたビルド、新しいワールド）。
 
 ---
 
@@ -44,7 +44,7 @@ The one case this can't recover is a folder that was renamed by hand **before** 
 ## Testing
 
 - [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `npc-folder.test.ts` covers the three cases above, a rename followed by a language change, folders that must be left alone, and generating riggers with their drones into a renamed folder.
-- [ ] In Foundry, in a world with a `Generated` folder: the next generated NPC goes into it, and still does after renaming the folder.
-- [ ] In Foundry, in a fresh world in French: a `Généré` folder is created.
+- [x] In Foundry 14.365, in a world with a `Generated` folder: the next generated NPC goes into it, and still does after renaming the folder.
+- [x] In Foundry 14.365, in a fresh world in French: a `Généré` folder is created.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

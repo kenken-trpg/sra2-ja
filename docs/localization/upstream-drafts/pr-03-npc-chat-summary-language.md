@@ -18,7 +18,7 @@
   新規 `src/module/__tests__/npc-chat-summary.test.ts`
 - 同じファイルを触る `#148` は 2026-11-24 にマージ済み（v14.4.0）。最新の `upstream/master`
   から切れば衝突しない。
-- 残り: Foundry の画面での確認（`## Testing` の未チェックの項目）。
+- Foundry 14.365 の画面で確認済み（2026-12-22、PR 01〜05 を合わせたビルド、新しいワールド）。
 
 ---
 
@@ -53,6 +53,6 @@ In French, the labels, weapons and cyberware are unchanged; the skills now use t
 ## Testing
 
 - [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `npc-chat-summary.test.ts` runs the generator for all nine archetypes in en, fr and de, checks the summary against the created items, and fails without the fix.
-- [ ] In Foundry, generated several NPCs in en, fr and de; the chat summary matches the sheet in each.
+- [x] In Foundry 14.365, generated several NPCs in en, fr and de; the chat summary matches the sheet in each.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

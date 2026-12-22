@@ -14,7 +14,7 @@
 - 変更ファイル: `item-search.ts`、`public/lang/{en,fr,de}.json`、
   新規 `src/module/__tests__/item-search-messages.test.ts`
 - 仏語・独語の新規文言は仮。PR 本文で確認を依頼している。
-- 残り: Foundry の画面での確認（`## Testing` の未チェックの項目）。
+- Foundry 14.365 の画面で確認済み（2026-12-22、PR 01〜05 を合わせたビルド、新しいワールド）。
 
 ---
 
@@ -52,6 +52,6 @@ Foundry returns an undefined key unchanged, so nothing is logged — the key jus
 ## Testing
 
 - [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `item-search-messages.test.ts` checks every message in en, fr and de, and fails without the fix.
-- [ ] In Foundry, added an item from the character sheet's search: the notification is translated.
+- [x] In Foundry 14.365, added an item from the character sheet's search: the notification is translated.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

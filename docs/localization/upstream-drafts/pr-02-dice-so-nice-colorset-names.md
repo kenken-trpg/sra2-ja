@@ -11,7 +11,7 @@
 - v14.4.0 で `de.json` が増えたので、独語の値も足した。仏語・独語の新規文言は仮。
 - Dice So Nice 6.4.6 のソースで、`description` が選択欄のラベルになることと、
   `diceSoNiceReady` が Foundry の `ready` より後に呼ばれることを確認した。
-- 残り: Foundry の画面での確認（`## Testing` の未チェックの項目）。
+- Foundry 14.365 の画面で確認済み（2026-12-22、PR 01〜05 を合わせたビルド、新しいワールド）。
 
 ---
 
@@ -48,6 +48,6 @@ Two new keys, read with `game.i18n.localize()` in `registerDiceSoNice()`:
 ## Testing
 
 - [x] `npm test`, `npm run typecheck` and `npm run build` pass. The new `dice-so-nice.test.ts` checks the registered names in en, fr and de.
-- [ ] With Dice So Nice enabled, the colorset picker shows the names in the client language (en / fr / de).
+- [x] In Foundry 14.365 with Dice So Nice enabled, the colorset picker shows the names in the client language (en / fr / de).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
